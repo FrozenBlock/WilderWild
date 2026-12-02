@@ -35,7 +35,6 @@ import net.minecraft.world.level.levelgen.feature.stateproviders.CopyPropertiesP
 import net.minecraft.world.level.levelgen.feature.stateproviders.RuleBasedStateProvider;
 import org.jetbrains.annotations.ApiStatus;
 
-// TODO: NeoForge
 @ApiStatus.Internal
 @UtilityClass
 public final class WWBlockTransformers {
@@ -136,9 +135,16 @@ public final class WWBlockTransformers {
 		addHollowable.accept(WWBlocks.STRIPPED_PALM_LOG.get(), WWBlocks.STRIPPED_HOLLOWED_PALM_LOG.get());
 		addHollowable.accept(WWBlocks.STRIPPED_MAPLE_LOG.get(), WWBlocks.STRIPPED_HOLLOWED_MAPLE_LOG.get());
 
+		addModdedHollowables(addHollowable);
+
 		return RuleBasedStateProvider.builder().ifTrueThenProvide(
 			BlockPredicate.allOf(LOG_HOLLOWING_ENABLED, HasMatchingAxisPredicate.of(axis)),
 			nestedBuilder.build()
 		);
 	}
+
+	/**
+	 * Implemented with the intent of enabling other mods to easily mixin and add their custom Hollowed Logs.
+	 */
+	public static void addModdedHollowables(BiConsumer<Block, Block> addHollowable) {}
 }

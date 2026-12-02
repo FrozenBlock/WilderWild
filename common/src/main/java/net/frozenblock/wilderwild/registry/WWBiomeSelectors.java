@@ -86,7 +86,6 @@ public final class WWBiomeSelectors {
 	public static final ResourceKey<BiomeSelector> FOLIAGE_COLOR_BADLANDS = createKey("foliage_color_badlands");
 	public static final ResourceKey<BiomeSelector> GRASS_COLOR_DAPPLED_FOREST = createKey("grass_color_dappled_forest");
 
-
 	@ApiStatus.Internal
 	public static void bootstrap(BootstrapContext<BiomeSelector> context) {
 		context.register(GENERATE_DRY_GRASS, BiomeSelector.configPredicate(context, WWConfigPredicates.GENERATE_DRY_GRASS));
