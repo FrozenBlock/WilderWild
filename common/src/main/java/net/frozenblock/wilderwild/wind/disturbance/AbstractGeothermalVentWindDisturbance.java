@@ -30,7 +30,7 @@ import net.minecraft.world.phys.Vec3;
 public abstract class AbstractGeothermalVentWindDisturbance extends WindDisturbance<GeothermalVentBlockEntity> {
 
 	@Override
-	public Vec3 origin(GeothermalVentBlockEntity source, Level level) {
+	public Vec3 origin(GeothermalVentBlockEntity source) {
 		return Vec3.atCenterOf(source.getBlockPos());
 	}
 
