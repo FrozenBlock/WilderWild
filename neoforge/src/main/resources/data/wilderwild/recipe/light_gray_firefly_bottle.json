@@ -7,13 +7,13 @@
       "neoforge:ingredient_type": "neoforge:components",
       "items": "wilderwild:firefly_bottle",
       "components": {
-        "wilderwild:firefly/color": "wilderwild:on"
+        "wilderwild:firefly/variant": "wilderwild:on"
       }
     }
   ],
   "result": {
     "components": {
-      "wilderwild:firefly/color": "wilderwild:light_gray"
+      "wilderwild:firefly/variant": "wilderwild:light_gray"
     },
     "id": "wilderwild:firefly_bottle"
   }

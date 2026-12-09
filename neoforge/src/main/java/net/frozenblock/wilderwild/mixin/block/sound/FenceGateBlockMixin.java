@@ -28,12 +28,13 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FenceGateBlock;
+import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(FenceGateBlock.class)
-public class FenceGateBlockMixin {
+public class FenceGateBlockMixin { // In common mixins.json
 
 	@ModifyExpressionValue(
 		method = {
@@ -41,8 +42,9 @@ public class FenceGateBlockMixin {
 			"neighborChanged"
 		},
 		at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/world/level/block/state/properties/WoodType;fenceGateOpen()Lnet/minecraft/sounds/SoundEvent;"
+			value = "FIELD",
+			target = "Lnet/minecraft/world/level/block/FenceGateBlock;openSound:Lnet/minecraft/sounds/SoundEvent;",
+			opcode = Opcodes.GETFIELD
 		)
 	)
 	public SoundEvent wilderWild$paleOakFenceGateOpenSoundInLevel(
@@ -58,8 +60,9 @@ public class FenceGateBlockMixin {
 			"neighborChanged",
 		},
 		at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/world/level/block/state/properties/WoodType;fenceGateClose()Lnet/minecraft/sounds/SoundEvent;"
+			value = "FIELD",
+			target = "Lnet/minecraft/world/level/block/FenceGateBlock;closeSound:Lnet/minecraft/sounds/SoundEvent;",
+			opcode = Opcodes.GETFIELD
 		)
 	)
 	public SoundEvent wilderWild$paleOakFenceGateCloseSoundInLevel(
@@ -72,8 +75,9 @@ public class FenceGateBlockMixin {
 	@ModifyExpressionValue(
 		method = "onExplosionHit",
 		at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/world/level/block/state/properties/WoodType;fenceGateOpen()Lnet/minecraft/sounds/SoundEvent;"
+			value = "FIELD",
+			target = "Lnet/minecraft/world/level/block/FenceGateBlock;openSound:Lnet/minecraft/sounds/SoundEvent;",
+			opcode = Opcodes.GETFIELD
 		)
 	)
 	public SoundEvent wilderWild$paleOakFenceGateOpenSoundInServerLevel(
@@ -86,8 +90,9 @@ public class FenceGateBlockMixin {
 	@ModifyExpressionValue(
 		method = "onExplosionHit",
 		at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/world/level/block/state/properties/WoodType;fenceGateClose()Lnet/minecraft/sounds/SoundEvent;"
+			value = "FIELD",
+			target = "Lnet/minecraft/world/level/block/FenceGateBlock;closeSound:Lnet/minecraft/sounds/SoundEvent;",
+			opcode = Opcodes.GETFIELD
 		)
 	)
 	public SoundEvent wilderWild$paleOakFenceGateCloseSoundInServerLevel(

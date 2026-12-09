@@ -28,7 +28,6 @@ import net.frozenblock.wilderwild.block.MesogleaBlock;
 import net.frozenblock.wilderwild.config.WWBlockConfig;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.color.block.BlockTintSource;
 import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.FluidRenderer;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
@@ -41,6 +40,7 @@ import net.minecraft.world.level.CardinalLighting;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.client.fluid.FluidTintSource;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3fc;
 import org.objectweb.asm.Opcodes;
@@ -53,7 +53,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @ClientOnly
 @Mixin(FluidRenderer.class)
-public class FluidRendererMixin {
+public class FluidRendererMixin { // In common mixins.json
 	@Unique
 	private static final CardinalLighting WILDERWILD$EMISSIVE_CARDINAL_LIGHTING = new CardinalLighting(1F, 1F, 1F, 1F, 1F, 1F);
 
@@ -104,7 +104,7 @@ public class FluidRendererMixin {
 		method = "tesselate",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/renderer/block/FluidRenderer;shouldRenderFace(Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/world/level/material/FluidState;)Z",
+			target = "Lnet/minecraft/client/renderer/block/FluidRenderer;shouldRenderFace(Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/world/level/block/state/BlockState;)Z",
 			ordinal = 0
 		),
 		slice = @Slice(
@@ -117,19 +117,19 @@ public class FluidRendererMixin {
 		)
 	)
 	public boolean wilderWild$renderMesogleaDown(
-		FluidState fluidState, BlockState blockState, Direction direction, FluidState neighborFluidState, Operation<Boolean> original,
+		FluidState fluidState, BlockState blockState, Direction direction, BlockState neighbourBlockState, Operation<Boolean> original,
 		@Local(name = "blockStateDown") BlockState blockStateDown,
 		@Share("wilderWild$mesogleaMaterial") LocalRef<Material.Baked> mesogleaMaterial
 	) {
 		if (wilderWild$useMesoglea(mesogleaMaterial) && !wilderWild$isNeighborSameBlock(blockState, blockStateDown)) return true;
-		return original.call(fluidState, blockState, direction, neighborFluidState);
+		return original.call(fluidState, blockState, direction, neighbourBlockState);
 	}
 
 	@WrapOperation(
 		method = "tesselate",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/renderer/block/FluidRenderer;shouldRenderFace(Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/world/level/material/FluidState;)Z",
+			target = "Lnet/minecraft/client/renderer/block/FluidRenderer;shouldRenderFace(Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/world/level/block/state/BlockState;)Z",
 			ordinal = 0
 		),
 		slice = @Slice(
@@ -142,19 +142,20 @@ public class FluidRendererMixin {
 		)
 	)
 	public boolean wilderWild$renderMesogleaNorth(
-		FluidState fluidState, BlockState blockState, Direction direction, FluidState neighborFluidState, Operation<Boolean> original,
+		FluidState fluidState, BlockState blockState, Direction direction, BlockState neighbourBlockState,
+		Operation<Boolean> original,
 		@Local(name = "blockStateNorth") BlockState blockStateNorth,
 		@Share("wilderWild$mesogleaMaterial") LocalRef<Material.Baked> mesogleaMaterial
 	) {
 		if (wilderWild$useMesoglea(mesogleaMaterial) && !wilderWild$isNeighborSameBlock(blockState, blockStateNorth)) return true;
-		return original.call(fluidState, blockState, direction, neighborFluidState);
+		return original.call(fluidState, blockState, direction, neighbourBlockState);
 	}
 
 	@WrapOperation(
 		method = "tesselate",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/renderer/block/FluidRenderer;shouldRenderFace(Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/world/level/material/FluidState;)Z",
+			target = "Lnet/minecraft/client/renderer/block/FluidRenderer;shouldRenderFace(Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/world/level/block/state/BlockState;)Z",
 			ordinal = 0
 		),
 		slice = @Slice(
@@ -167,19 +168,19 @@ public class FluidRendererMixin {
 		)
 	)
 	public boolean wilderWild$renderMesogleaSouth(
-		FluidState fluidState, BlockState blockState, Direction direction, FluidState neighborFluidState, Operation<Boolean> original,
+		FluidState fluidState, BlockState blockState, Direction direction, BlockState neighbourBlockState, Operation<Boolean> original,
 		@Local(name = "blockStateSouth") BlockState blockStateSouth,
 		@Share("wilderWild$mesogleaMaterial") LocalRef<Material.Baked> mesogleaMaterial
 	) {
 		if (wilderWild$useMesoglea(mesogleaMaterial) && !wilderWild$isNeighborSameBlock(blockState, blockStateSouth)) return true;
-		return original.call(fluidState, blockState, direction, neighborFluidState);
+		return original.call(fluidState, blockState, direction, neighbourBlockState);
 	}
 
 	@WrapOperation(
 		method = "tesselate",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/renderer/block/FluidRenderer;shouldRenderFace(Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/world/level/material/FluidState;)Z",
+			target = "Lnet/minecraft/client/renderer/block/FluidRenderer;shouldRenderFace(Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/world/level/block/state/BlockState;)Z",
 			ordinal = 0
 		),
 		slice = @Slice(
@@ -192,19 +193,19 @@ public class FluidRendererMixin {
 		)
 	)
 	public boolean wilderWild$renderMesogleaWest(
-		FluidState fluidState, BlockState blockState, Direction direction, FluidState neighborFluidState, Operation<Boolean> original,
+		FluidState fluidState, BlockState blockState, Direction direction, BlockState neighbourBlockState, Operation<Boolean> original,
 		@Local(name = "blockStateWest") BlockState blockStateWest,
 		@Share("wilderWild$mesogleaMaterial") LocalRef<Material.Baked> mesogleaMaterial
 	) {
 		if (wilderWild$useMesoglea(mesogleaMaterial) && !wilderWild$isNeighborSameBlock(blockState, blockStateWest)) return true;
-		return original.call(fluidState, blockState, direction, neighborFluidState);
+		return original.call(fluidState, blockState, direction, neighbourBlockState);
 	}
 
 	@WrapOperation(
 		method = "tesselate",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/renderer/block/FluidRenderer;shouldRenderFace(Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/world/level/material/FluidState;)Z",
+			target = "Lnet/minecraft/client/renderer/block/FluidRenderer;shouldRenderFace(Lnet/minecraft/world/level/material/FluidState;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/world/level/block/state/BlockState;)Z",
 			ordinal = 0
 		),
 		slice = @Slice(
@@ -217,12 +218,12 @@ public class FluidRendererMixin {
 		)
 	)
 	public boolean wilderWild$renderMesogleaEast(
-		FluidState fluidState, BlockState blockState, Direction direction, FluidState neighborFluidState, Operation<Boolean> original,
+		FluidState fluidState, BlockState blockState, Direction direction, BlockState neighbourBlockState, Operation<Boolean> original,
 		@Local(name = "blockStateEast") BlockState blockStateEast,
 		@Share("wilderWild$mesogleaMaterial") LocalRef<Material.Baked> mesogleaMaterial
 	) {
 		if (wilderWild$useMesoglea(mesogleaMaterial) && !wilderWild$isNeighborSameBlock(blockState, blockStateEast)) return true;
-		return original.call(fluidState, blockState, direction, neighborFluidState);
+		return original.call(fluidState, blockState, direction, neighbourBlockState);
 	}
 
 	@ModifyExpressionValue(
@@ -245,12 +246,12 @@ public class FluidRendererMixin {
 		method = "tesselate",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/renderer/block/FluidModel;tintSource()Lnet/minecraft/client/color/block/BlockTintSource;",
+			target = "Lnet/minecraft/client/renderer/block/FluidModel;fluidTintSource()Lnet/neoforged/neoforge/client/fluid/FluidTintSource;",
 			ordinal = 0
 		)
 	)
-	public BlockTintSource wilderWild$removeMesogleaTint(
-		BlockTintSource original,
+	public FluidTintSource wilderWild$removeMesogleaTint(
+		FluidTintSource original,
 		@Share("wilderWild$mesogleaMaterial") LocalRef<Material.Baked> mesogleaMaterial
 	) {
 		return wilderWild$useMesoglea(mesogleaMaterial) ? null : original;

@@ -40,19 +40,26 @@ import org.jetbrains.annotations.ApiStatus;
 public final class WWBlockEntityRenderers {
 
 	static {
-		final DeferredRegister<BlockEntityRendererProvider<?, ?>> register = ClientRegistryHelper.createDeferredRegister(
+		final DeferredRegister<BlockEntityRendererProvider<?, ?>> minecraftRegister = ClientRegistryHelper.createDeferredRegister(
 			ClientRegistries.BLOCK_ENTITY_RENDERER,
-			WWConstants.MOD_ID
+			"minecraft"
 		);
 
-		register.register(
+		minecraftRegister.register(
 			blockEntityKey(BlockEntityTypeIds.SCULK_SENSOR),
 			() -> (BlockEntityRendererProvider) SculkSensorRenderer::new
 		);
 
-		register.register(
+		minecraftRegister.register(
 			blockEntityKey(BlockEntityTypeIds.CALIBRATED_SCULK_SENSOR),
 			() -> (BlockEntityRendererProvider) SculkSensorRenderer::new
+		);
+
+		minecraftRegister.register();
+
+		final DeferredRegister<BlockEntityRendererProvider<?, ?>> register = ClientRegistryHelper.createDeferredRegister(
+			ClientRegistries.BLOCK_ENTITY_RENDERER,
+			WWConstants.MOD_ID
 		);
 
 		register.register(

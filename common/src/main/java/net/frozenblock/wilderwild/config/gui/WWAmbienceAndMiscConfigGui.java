@@ -112,10 +112,10 @@ public final class WWAmbienceAndMiscConfigGui {
 			booleanEntry(builder, "dappled_forest_grass", WWAmbienceAndMiscConfig.DAPPLED_FOREST_GRASS_COLOR),
 			syncedEntry(
 				builder.startEnumSelector(
-					text("tundra_grass_color", WWAmbienceAndMiscConfig.TUNDRA_GRASS_COLOR),
+					text("tundra_grass_color", WWAmbienceAndMiscConfig.TUNDRA_GRASS_COLOR.get().getSerializedName()),
 					TundraGrassColorType.class,
 					WWAmbienceAndMiscConfig.TUNDRA_GRASS_COLOR.get()
-				).setTooltip(tooltip("tundra_grass_color", WWAmbienceAndMiscConfig.TUNDRA_GRASS_COLOR)),
+				).setTooltip(tooltip("tundra_grass_color")),
 				WWAmbienceAndMiscConfig.TUNDRA_GRASS_COLOR
 			)
 		);

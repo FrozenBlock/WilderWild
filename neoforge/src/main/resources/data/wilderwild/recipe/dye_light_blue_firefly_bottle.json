@@ -10,105 +10,105 @@
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:white"
+            "wilderwild:firefly/variant": "wilderwild:white"
           }
         },
         {
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:orange"
+            "wilderwild:firefly/variant": "wilderwild:orange"
           }
         },
         {
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:magenta"
+            "wilderwild:firefly/variant": "wilderwild:magenta"
           }
         },
         {
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:yellow"
+            "wilderwild:firefly/variant": "wilderwild:yellow"
           }
         },
         {
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:lime"
+            "wilderwild:firefly/variant": "wilderwild:lime"
           }
         },
         {
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:pink"
+            "wilderwild:firefly/variant": "wilderwild:pink"
           }
         },
         {
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:gray"
+            "wilderwild:firefly/variant": "wilderwild:gray"
           }
         },
         {
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:light_gray"
+            "wilderwild:firefly/variant": "wilderwild:light_gray"
           }
         },
         {
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:cyan"
+            "wilderwild:firefly/variant": "wilderwild:cyan"
           }
         },
         {
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:purple"
+            "wilderwild:firefly/variant": "wilderwild:purple"
           }
         },
         {
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:blue"
+            "wilderwild:firefly/variant": "wilderwild:blue"
           }
         },
         {
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:brown"
+            "wilderwild:firefly/variant": "wilderwild:brown"
           }
         },
         {
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:green"
+            "wilderwild:firefly/variant": "wilderwild:green"
           }
         },
         {
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:red"
+            "wilderwild:firefly/variant": "wilderwild:red"
           }
         },
         {
           "neoforge:ingredient_type": "neoforge:components",
           "items": "wilderwild:firefly_bottle",
           "components": {
-            "wilderwild:firefly/color": "wilderwild:black"
+            "wilderwild:firefly/variant": "wilderwild:black"
           }
         }
       ]
@@ -116,7 +116,7 @@
   ],
   "result": {
     "components": {
-      "wilderwild:firefly/color": "wilderwild:light_blue"
+      "wilderwild:firefly/variant": "wilderwild:light_blue"
     },
     "id": "wilderwild:firefly_bottle"
   }
