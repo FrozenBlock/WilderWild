@@ -61,7 +61,7 @@ public class GrassColorModifierMixin { // In common mixins.json
 			shift = At.Shift.AFTER
 		)
 	)
-	private static void wilderwild$addTundra(CallbackInfo info) {
+	private static void wilderWild$addTundra(CallbackInfo info) {
 		final var modifiers = new ArrayList<>(Arrays.asList($VALUES));
 		final int ordinal = modifiers.getLast().ordinal() + 1;
 

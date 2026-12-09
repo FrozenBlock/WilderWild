@@ -60,7 +60,7 @@ public class CrossbowItemChargeTypeMixin { // In common mixins.json
 			shift = At.Shift.AFTER
 		)
 	)
-	private static void wilderwild$addHarpoon(CallbackInfo info) {
+	private static void wilderWild$addHarpoon(CallbackInfo info) {
 		final var modifiers = new ArrayList<>(Arrays.asList($VALUES));
 		final int ordinal = modifiers.getLast().ordinal() + 1;
 

@@ -60,7 +60,7 @@ public class TrimMaterialsPaletteMixin { // In common mixins.json
 			shift = At.Shift.AFTER
 		)
 	)
-	private static void wilderwild$addPearl(CallbackInfo info) {
+	private static void wilderWild$addPearl(CallbackInfo info) {
 		final var modifiers = new ArrayList<>(Arrays.asList($VALUES));
 		final int ordinal = modifiers.getLast().ordinal() + 1;
 
