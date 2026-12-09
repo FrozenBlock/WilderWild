@@ -9,7 +9,7 @@ issueTrackerURL="${issues_url}"
     displayName="${mod_name}"
     displayURL="${mod_url}"
     iconFile="assets/wilderwild/icon.png"
-    authors="Lunade/AViewFromTheTop, Ethan Stokes, Soro"
+    authors="AViewFromTheTop/Lunade, Ethan Stokes, Soro"
     description='''
 Overhauls the Wild Update, adding new features and improving existing ones.
     '''
