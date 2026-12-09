@@ -107,16 +107,10 @@ java {
 val sourcesJar: Jar by tasks
 val javadocJar: Jar by tasks
 
-val dev by configurations.creating {
-    isCanBeResolved = true
-    isCanBeConsumed = true
-}
-
 tasks {
     artifacts {
         archives(jar)
         archives(sourcesJar)
-        add("dev", jar)
     }
 }
 
