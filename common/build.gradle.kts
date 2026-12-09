@@ -9,7 +9,6 @@ checkstyle {
     toolVersion = "10.20.2"
 }
 
-val mod_id: String by project
 val frozenlib_version: String by project
 val cloth_config_version: String by project
 val copperpipes_version: String by project
@@ -70,8 +69,4 @@ configurations {
         isCanBeResolved = false
         isCanBeConsumed = true
     }
-}
-
-upload.maven {
-    name.set("$mod_id-common")
 }

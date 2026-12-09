@@ -5907,7 +5907,7 @@
       }
     ]
   },
-  "music.overworld.ice_caves": {
+  "music.overworld.wilder_ice_caves": {
     "sounds": [
       {
         "name": "music/game/os_piano",

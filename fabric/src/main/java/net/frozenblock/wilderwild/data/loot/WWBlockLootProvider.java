@@ -444,6 +444,7 @@ public final class WWBlockLootProvider extends FabricBlockLootSubProvider {
 		this.dropPottedContents(WWBlocks.POTTED_MYCELIUM_GROWTH.get());
 		this.dropPottedContents(WWBlocks.POTTED_PINK_PETALS.get());
 		this.dropPottedContents(WWBlocks.POTTED_BUSH.get());
+		this.dropPottedContents(WWBlocks.POTTED_RED_SHRUB.get());
 		this.dropPottedContents(WWBlocks.POTTED_FIREFLY_BUSH.get());
 		this.dropPottedContents(WWBlocks.POTTED_SHORT_DRY_GRASS.get());
 		this.dropPottedContents(WWBlocks.POTTED_TALL_DRY_GRASS.get());

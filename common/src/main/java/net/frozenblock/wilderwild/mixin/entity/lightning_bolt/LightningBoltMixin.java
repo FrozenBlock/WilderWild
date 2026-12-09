@@ -1,0 +1,98 @@
+/*
+ * Copyright 2025-2026 FrozenBlock
+ * This file is part of Wilder Wild.
+ *
+ * This program is free software; you can modify it under
+ * the terms of version 1 of the FrozenBlock Modding Oasis License
+ * as published by FrozenBlock Modding Oasis.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * FrozenBlock Modding Oasis License for more details.
+ *
+ * You should have received a copy of the FrozenBlock Modding Oasis License
+ * along with this program; if not, see <https://github.com/FrozenBlock/Licenses>.
+ */
+
+package net.frozenblock.wilderwild.mixin.entity.lightning_bolt;
+
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+import net.frozenblock.wilderwild.block.ScorchedBlock;
+import net.frozenblock.wilderwild.config.WWEntityConfig;
+import net.frozenblock.wilderwild.data.worldgen.features.WWMiscFeatures;
+import net.frozenblock.wilderwild.networking.packet.WWLightningStrikePacket;
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.LightningBolt;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(LightningBolt.class)
+public class LightningBoltMixin {
+
+	@Shadow
+	private boolean visualOnly;
+
+	@Unique
+	private int wilderWild$age = 0;
+
+	@Inject(method = "tick", at = @At(value = "HEAD"))
+	private void wilderWild$tick(
+		CallbackInfo info,
+		@Share("wilderWild$strikePos") LocalRef<BlockPos> strikePosLocalRef,
+		@Share("wilderWild$strikeState") LocalRef<BlockState> strikeStateLocalRef
+	) {
+		if (!(LightningBolt.class.cast(this).level() instanceof ServerLevel level)) return;
+		final BlockPos pos = this.getStrikePosition();
+		final BlockState state = level.getBlockState(pos);
+		WWLightningStrikePacket.sendToAll(
+			LightningBolt.class.cast(this),
+			state,
+			this.wilderWild$age
+		);
+		this.wilderWild$age += 1;
+		strikePosLocalRef.set(pos);
+		strikeStateLocalRef.set(state);
+	}
+
+	@Inject(
+		method = "tick",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/entity/LightningBolt;spawnFire(I)V"
+		)
+	)
+	private void wilderWild$scorchTheSand(
+		CallbackInfo info,
+		@Share("wilderWild$strikePos") LocalRef<BlockPos> strikePosLocalRef,
+		@Share("wilderWild$strikeState") LocalRef<BlockState> strikeStateLocalRef
+	) {
+		this.wilderWild$scorchSand(LightningBolt.class.cast(this), strikePosLocalRef.get(), strikeStateLocalRef.get());
+	}
+
+	@Unique
+	private void wilderWild$scorchSand(LightningBolt bolt, BlockPos strikePos, BlockState strikeState) {
+		if (this.visualOnly || !(bolt.level() instanceof ServerLevel level) || !WWEntityConfig.LIGHTNING_SCORCHES_SAND.get() || !strikeState.is(BlockTags.SAND)) return;
+
+		final ChunkGenerator chunkGenerator = level.getChunkSource().getGenerator();
+		final RandomSource random = level.getRandom();
+		WWMiscFeatures.SCORCHED_SAND_LIGHTNING.getFeature(level).place(level, chunkGenerator, random, strikePos);
+		WWMiscFeatures.SCORCHED_RED_SAND_LIGHTNING.getFeature(level).place(level, chunkGenerator, random, strikePos);
+		ScorchedBlock.scorch(strikeState, level, strikePos);
+	}
+
+	@Shadow
+	private BlockPos getStrikePosition() {
+		throw new AssertionError("Mixin injection failed - Wilder Wild LightningBoltMixin.");
+	}
+}

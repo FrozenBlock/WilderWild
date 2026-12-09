@@ -685,6 +685,7 @@ public final class WWBlocks {
 	// VEGETATION
 	public static final DeferredBlock<Block> POTTED_SHORT_GRASS = registerFlowerPot(WWBlockIds.POTTED_SHORT_GRASS, () -> Blocks.SHORT_GRASS);
 	public static final DeferredBlock<Block> POTTED_BUSH = registerFlowerPot(WWBlockIds.POTTED_BUSH, () -> Blocks.BUSH);
+	public static final DeferredBlock<Block> POTTED_RED_SHRUB = registerFlowerPot(WWBlockIds.POTTED_RED_SHRUB, () -> Blocks.RED_SHRUB);
 	public static final DeferredBlock<Block> POTTED_FIREFLY_BUSH = registerFlowerPot(WWBlockIds.POTTED_FIREFLY_BUSH, () -> Blocks.FIREFLY_BUSH);
 	public static final DeferredBlock<Block> POTTED_SHORT_DRY_GRASS = registerFlowerPot(WWBlockIds.POTTED_SHORT_DRY_GRASS, () -> Blocks.SHORT_DRY_GRASS);
 	public static final DeferredBlock<Block> POTTED_TALL_DRY_GRASS = registerFlowerPot(WWBlockIds.POTTED_TALL_DRY_GRASS, () -> Blocks.TALL_DRY_GRASS);

@@ -31,18 +31,16 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(Blocks.class)
 public class BlocksMixin { // in common mixins.json
 
-	@Inject(method = "lambda$static$287", at = @At("HEAD"), cancellable = true)
-	private static void wilderWild$allowPenguinSpawnA(BlockState state, BlockGetter level, BlockPos pos, EntityType entityType, CallbackInfoReturnable<Boolean> info) {
-		if (entityType == WWEntityTypes.PENGUIN.get()) info.setReturnValue(true);
-	}
-
-	@Inject(method = "lambda$static$286", at = @At("HEAD"), cancellable = true)
-	private static void wilderWild$allowPenguinSpawnB(BlockState state, BlockGetter level, BlockPos pos, EntityType entityType, CallbackInfoReturnable<Boolean> info) {
-		if (entityType == WWEntityTypes.PENGUIN.get()) info.setReturnValue(true);
-	}
-
-	@Inject(method = "lambda$static$147", at = @At("HEAD"), cancellable = true)
-	private static void wilderWild$allowPenguinSpawnC(BlockState state, BlockGetter level, BlockPos pos, EntityType entityType, CallbackInfoReturnable<Boolean> info) {
-		if (entityType == WWEntityTypes.PENGUIN.get()) info.setReturnValue(true);
+	@Inject(
+		method = {
+			"lambda$static$147",
+			"lambda$static$286",
+			"lambda$static$287"
+		},
+		at = @At("HEAD"),
+		cancellable = true
+	)
+	private static void wilderWild$allowPenguinSpawn(BlockState state, BlockGetter level, BlockPos pos, EntityType type, CallbackInfoReturnable<Boolean> info) {
+		if (type == WWEntityTypes.PENGUIN.get()) info.setReturnValue(true);
 	}
 }

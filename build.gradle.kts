@@ -1,5 +1,4 @@
-import org.kohsuke.github.GHReleaseBuilder
-import org.kohsuke.github.GitHub
+import com.possible_triangle.gradle.setupGithubRelease
 
 plugins {
     id("net.frozenblock.triangle.core") version("+")
@@ -11,15 +10,6 @@ plugins {
     id("org.quiltmc.gradle.licenser") version("+") apply(false)
     id("com.gradleup.shadow") version("+") apply(false)
     checkstyle
-}
-
-buildscript {
-    repositories {
-        mavenCentral()
-    }
-    dependencies {
-        classpath("org.kohsuke:github-api:1.326")
-    }
 }
 
 checkstyle {
@@ -38,6 +28,7 @@ val issues_url: String by project
 val protocol_version: String by project
 val min_fabric_loader_version: String by project
 val minecraft_version: String by project
+val minecraft_base_version_override: String by project
 
 val fabric_api_version: String by project
 val frozenlib_version: String by project
@@ -55,82 +46,19 @@ mod {
     additional.add("protocol_version", protocol_version)
     additional.add("fabric_loader_version", ">=$min_fabric_loader_version")
     additional.add("fabric_api_version", ">=$fabric_api_version")
-    additional.add("minecraft_version", "~26.4-")
-    if (!minecraftVersion.get().contains("snapshot")) throw GradleException("WERE OUTTA SNAPS NOW")
-    // additional.add("minecraft_version", "~$minecraft_version-")
+    if (minecraft_base_version_override.isNotEmpty()) {
+        additional.add("minecraft_version", "~$minecraft_base_version_override-")
+    } else {
+        additional.add("minecraft_version", "~$minecraft_version-")
+    }
     additional.add("frozenlib_version", ">=${frozenlib_version.split('-').firstOrNull()}-")
 }
 
-val changelogText = run {
-    val split = file("CHANGELOG.md").readText().split("-----------------")
-    check(split.size == 2) { "Malformed changelog" }
-    split[1].trim()
-}
-
-fun mainJarTask(project: Project) =
-    if (project.tasks.names.contains("shadowJar")) project.tasks.named("shadowJar")
-    else project.tasks.named("jar")
-
-val githubRelease by tasks.registering {
-    val fabricJar = mainJarTask(project(":$subproject_prefix-fabric"))
-    val neoforgeJar = mainJarTask(project(":$subproject_prefix-neoforge"))
-    dependsOn(fabricJar, neoforgeJar)
-
-    val token = env["GITHUB_TOKEN"]
-    val repository = mod.repository.get()
-    val tag = project(":$subproject_prefix-fabric").version.toString()
-    val releaseTitle = "$mod_name $tag"
-    val isPrerelease = mod.releaseType.get() != "release"
-    val commitish = env["GITHUB_SHA"]
-
-    onlyIf { !token.isNullOrEmpty() }
-
-    doLast {
-        val github = GitHub.connectUsingOAuth(token)
-        val repo = github.getRepository(repository)
-
-        repo.getReleaseByTagName(tag)?.delete()
-
-        val releaseBuilder = GHReleaseBuilder(repo, tag)
-        releaseBuilder.name(releaseTitle)
-        releaseBuilder.body(changelogText)
-        releaseBuilder.prerelease(isPrerelease)
-        if (commitish != null) releaseBuilder.commitish(commitish)
-
-        val release = releaseBuilder.create()
-        release.uploadAsset(fabricJar.get().outputs.files.singleFile, "application/java-archive")
-        release.uploadAsset(neoforgeJar.get().outputs.files.singleFile, "application/java-archive")
-    }
-}
-
-val publishMod by tasks.registering {
-    dependsOn(tasks.named("upload"))
-    dependsOn(githubRelease)
-}
+setupGithubRelease()
 
 subprojects {
     apply(plugin = "net.frozenblock.triangle.core")
     apply(plugin = "net.frozenblock.candlelight")
-
-    val mavenUrl = env["MAVEN_URL"]
-    val mavenUsername = env["MAVEN_USERNAME"]
-    val mavenPassword = env["MAVEN_PASSWORD"]
-
-    if (mavenUrl != null && mavenUsername != null && mavenPassword != null) {
-        upload {
-            maven {
-                repositories {
-                    maven(mavenUrl) {
-                        name = "FrozenBlock"
-                        credentials {
-                            username = mavenUsername
-                            password = mavenPassword
-                        }
-                    }
-                }
-            }
-        }
-    }
 
     tasks.withType<JavaCompile> {
         options.compilerArgs.addAll(listOf("-Xmaxerrs", "4000"))

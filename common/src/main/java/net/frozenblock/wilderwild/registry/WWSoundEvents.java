@@ -399,7 +399,7 @@ public final class WWSoundEvents {
 	public static final DeferredSoundEvent MUSIC_BIOME_WILDER_DAPPLED_FORESTS = register("music.overworld.wilder_dappled_forests");
 	public static final DeferredSoundEvent MUSIC_BIOME_WILDER_LUSH_CAVES = register("music.overworld.wilder_lush_caves");
 	public static final DeferredSoundEvent MUSIC_BIOME_WILDER_DRIPSTONE_CAVES = register("music.overworld.wilder_dripstone_caves");
-	public static final DeferredSoundEvent MUSIC_BIOME_WILDER_FROZEN_CAVES = register("music.overworld.frozen_caves");
+	public static final DeferredSoundEvent MUSIC_BIOME_WILDER_ICE_CAVES = register("music.overworld.wilder_ice_caves");
 	public static final DeferredSoundEvent MUSIC_BIOME_WILDER_CHERRY_GROVES = register("music.overworld.wilder_cherry_groves");
 	public static final DeferredSoundEvent MUSIC_BIOME_WILDER_GROVES = register("music.overworld.wilder_groves");
 	public static final DeferredSoundEvent MUSIC_BIOME_WILDER_JUNGLES = register("music.overworld.wilder_jungles");

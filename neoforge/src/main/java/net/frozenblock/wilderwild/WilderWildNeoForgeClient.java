@@ -17,7 +17,7 @@
 
 package net.frozenblock.wilderwild;
 
-import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.blaze3d.vertex.SectionBufferBuilder;
 import net.frozenblock.lib.FrozenLibEarlyConstants;
 import net.frozenblock.wilderwild.block.snowlogging.SnowloggingUtil;
 import net.frozenblock.wilderwild.config.gui.WWMainConfigGui;
@@ -36,7 +36,9 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.AddSectionGeometryEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 @Mod(value = WWPreLoadConstants.MOD_ID, dist = Dist.CLIENT)
 public final class WilderWildNeoForgeClient {
 
@@ -64,8 +66,8 @@ public final class WilderWildNeoForgeClient {
 				final BlockPos maxPos = origin.offset(15, 15, 15);
 
 				final BlockQuadOutput quadOutput = (x, y, z, quad, instance) -> {
-					final VertexConsumer builder = context.getOrCreateChunkBuffer(quad.materialInfo().layer());
-					builder.putBlockBakedQuad(x, y, z, quad, instance);
+					final SectionBufferBuilder builder = context.getOrCreateChunkBuffer(quad.materialInfo().layer());
+					builder.addQuad(x, y, z, quad, instance);
 				};
 
 				for (BlockPos pos : BlockPos.betweenClosed(origin, maxPos)) {

@@ -111,6 +111,7 @@ public final class WWAmbienceAndMiscConfig {
 	public static final ConfigEntry<Boolean> WILDER_DAPPLED_FOREST_MUSIC = CONFIG.unsyncableEntryBuilder("music/wilderDappledForestMusic", EntryType.BOOL, true).requireRestart().build();
 	public static final ConfigEntry<Boolean> WILDER_LUSH_CAVES_MUSIC = CONFIG.unsyncableEntryBuilder("music/wilderLushCavesMusic", EntryType.BOOL, true).requireRestart().build();
 	public static final ConfigEntry<Boolean> WILDER_DRIPSTONE_CAVES_MUSIC = CONFIG.unsyncableEntryBuilder("music/wilderDripstoneCavesMusic", EntryType.BOOL, true).requireRestart().build();
+	public static final ConfigEntry<Boolean> WILDER_ICE_CAVES_MUSIC = CONFIG.unsyncableEntryBuilder("music/wilderIceCavesMusic", EntryType.BOOL, true).requireRestart().build();
 	public static final ConfigEntry<Boolean> WILDER_TAIGA_MUSIC = CONFIG.unsyncableEntryBuilder("music/wilderTaigaMusic", EntryType.BOOL, true).requireRestart().build();
 	public static final ConfigEntry<Boolean> WILDER_CHERRY_GROVE_MUSIC = CONFIG.unsyncableEntryBuilder("music/wilderCherryGroveMusic", EntryType.BOOL, true).requireRestart().build();
 	public static final ConfigEntry<Boolean> WILDER_GROVE_MUSIC = CONFIG.unsyncableEntryBuilder("music/wilderGroveMusic", EntryType.BOOL, true).requireRestart().build();

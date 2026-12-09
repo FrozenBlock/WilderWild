@@ -1,0 +1,292 @@
+/*
+ * Copyright 2025-2026 FrozenBlock
+ * This file is part of Wilder Wild.
+ *
+ * This program is free software; you can modify it under
+ * the terms of version 1 of the FrozenBlock Modding Oasis License
+ * as published by FrozenBlock Modding Oasis.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * FrozenBlock Modding Oasis License for more details.
+ *
+ * You should have received a copy of the FrozenBlock Modding Oasis License
+ * along with this program; if not, see <https://github.com/FrozenBlock/Licenses>.
+ */
+
+package net.frozenblock.wilderwild.mixin.entity.warden;
+
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import net.frozenblock.wilderwild.client.animation.definitions.impl.WilderWarden;
+import net.frozenblock.wilderwild.config.WWEntityConfig;
+import net.frozenblock.wilderwild.entity.monster.warden.SwimmingWardenInterface;
+import net.frozenblock.wilderwild.registry.WWSoundEvents;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.FluidTags;
+import net.minecraft.world.entity.AnimationState;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityDimensions;
+import net.minecraft.world.entity.EntitySpawnReason;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Pose;
+import net.minecraft.world.entity.ai.Brain;
+import net.minecraft.world.entity.ai.memory.MemoryModuleType;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.entity.monster.warden.AngerLevel;
+import net.minecraft.world.entity.monster.warden.Warden;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import org.objectweb.asm.Opcodes;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import net.minecraft.ChatFormatting;
+
+@Mixin(value = Warden.class, priority = 69420)
+public final class WardenMixin extends Monster implements WilderWarden {
+
+	@Unique
+	private final AnimationState wilderWild$dyingAnimationState = new AnimationState();
+	@Unique
+	private final AnimationState wilderWild$swimmingDyingAnimationState = new AnimationState();
+	@Unique
+	private final AnimationState wilderWild$kirbyDeathAnimationState = new AnimationState();
+	@Unique
+	private int wilderWild$deathTicks = 0;
+
+	private WardenMixin(EntityType<? extends Monster> type, Level level) {
+		super(type, level);
+	}
+
+	@Shadow
+	public Brain<Warden> getBrain() {
+		throw new AssertionError("Mixin injection failed - Wilder Wild WardenMixin.");
+	}
+
+	@Shadow
+	private void clientDiggingParticles(AnimationState state) {
+		throw new AssertionError("Mixin injection failed - Wilder Wild WardenMixin.");
+	}
+
+	@Shadow
+	public boolean isDiggingOrEmerging() {
+		throw new AssertionError("Mixin injection failed - Wilder Wild WardenMixin.");
+	}
+
+	@Unique
+	@Override
+	public AnimationState wilderWild$dyingAnimationState() {
+		return this.wilderWild$dyingAnimationState;
+	}
+
+	@Unique
+	@Override
+	public AnimationState wilderWild$swimmingDyingAnimationState() {
+		return this.wilderWild$swimmingDyingAnimationState;
+	}
+
+	@Unique
+	@Override
+	public AnimationState wilderWild$kirbyDeathAnimationState() {
+		return this.wilderWild$kirbyDeathAnimationState;
+	}
+
+	@Unique
+	@Override
+	public boolean wilderWild$isStella() {
+		final String name = ChatFormatting.stripFormatting(this.getName().getString());
+		return name.equalsIgnoreCase("Stella")
+			|| name.equalsIgnoreCase("Osmiooo")
+			|| name.equalsIgnoreCase("Mossmio")
+			|| name.equalsIgnoreCase("Osmio");
+	}
+
+	@ModifyReturnValue(at = @At("RETURN"), method = "getDeathSound")
+	public SoundEvent wilderWild$getDeathSound(SoundEvent soundEvent) {
+		return this.wilderWild$isStella() ? WWSoundEvents.WARDEN_KIRBY_DEATH.get() : soundEvent;
+	}
+
+	@ModifyExpressionValue(
+		method = "finalizeSpawn",
+		at = @At(
+			value = "FIELD",
+			target = "Lnet/minecraft/world/entity/EntitySpawnReason;TRIGGERED:Lnet/minecraft/world/entity/EntitySpawnReason;",
+			opcode = Opcodes.GETSTATIC
+		)
+	)
+	public EntitySpawnReason wilderWild$finalizeSpawn(
+		EntitySpawnReason original,
+		@Local(argsOnly = true) EntitySpawnReason spawnReason
+	) {
+		if (WWEntityConfig.WARDEN_EMERGES_FROM_EGG.get() && spawnReason == EntitySpawnReason.SPAWN_ITEM_USE) return spawnReason;
+		if (WWEntityConfig.WARDEN_EMERGES_FROM_COMMAND.get() && spawnReason == EntitySpawnReason.COMMAND) return spawnReason;
+		return original;
+	}
+
+	@Inject(
+		method = "doPush",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/entity/ai/Brain;setMemoryWithExpiry(Lnet/minecraft/world/entity/ai/memory/MemoryModuleType;Ljava/lang/Object;J)V",
+			shift = At.Shift.BEFORE,
+			ordinal = 0
+		)
+	)
+	private void wilderWild$doPush(Entity entity, CallbackInfo info) {
+		final Warden warden = Warden.class.cast(this);
+		if (!warden.getBrain().hasMemoryValue(MemoryModuleType.ATTACK_COOLING_DOWN)
+			&& !(entity instanceof Warden)
+			&& entity instanceof LivingEntity livingEntity
+			&& !entity.isInvulnerable()
+			&& !warden.isDiggingOrEmerging()
+			&& !warden.hasPose(Pose.DYING)
+			&& !warden.hasPose(Pose.ROARING)
+			&& WWEntityConfig.WARDEN_ATTACKS_IMMEDIATELY.get()
+		) {
+			if (!(entity instanceof Player player) || !player.isCreative()) {
+				warden.increaseAngerAt(entity, AngerLevel.ANGRY.getMinimumAnger() + 20, false);
+				if (!livingEntity.isDeadOrDying() && warden.getBrain().getMemory(MemoryModuleType.ATTACK_TARGET).isEmpty()) {
+					warden.setAttackTarget(livingEntity);
+				}
+			}
+		}
+	}
+
+	@Inject(method = "onSyncedDataUpdated", at = @At("HEAD"), cancellable = true)
+	private void wilderWild$onSyncedDataUpdated(EntityDataAccessor<?> accessor, CallbackInfo info) {
+		final Warden warden = Warden.class.cast(this);
+		if (this.wilderWild$hasDeathAnimation() && DATA_POSE.equals(accessor) && warden.hasPose(Pose.DYING)) {
+			this.wilderWild$getDeathAnimationForSituation().start(warden.tickCount);
+			info.cancel();
+		}
+	}
+
+	@WrapOperation(
+		method = "tick",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/level/Level;playLocalSound(DDDLnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FFZ)V",
+			ordinal = 0
+		)
+	)
+	private void wilderWild$stellaHeartbeat(
+		Level instance, double x, double y, double z, SoundEvent sound, SoundSource source, float volume, float pitch, boolean distanceDelay, Operation<Void> original
+	) {
+		if (this.wilderWild$isStella()) sound = WWSoundEvents.WARDEN_STELLA_HEARTBEAT.get();
+		original.call(instance, x, y, z, sound, source, volume, pitch, distanceDelay);
+	}
+
+	@ModifyExpressionValue(
+		method = "tick",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/entity/monster/warden/Warden;isSilent()Z",
+			ordinal = 0
+		)
+	)
+	private boolean wilderWild$preventHeartBeatIfDead(boolean original) {
+		return original || Warden.class.cast(this).isDeadOrDying();
+	}
+
+	@Inject(method = "tick", at = @At("HEAD"))
+	private void wilderWild$preventMovementWhileDiggingOrEmerging1(CallbackInfo info) {
+		final Warden warden = Warden.class.cast(this);
+		if (!warden.isDiggingOrEmerging()) return;
+		warden.xxa = 0;
+		warden.zza = 0;
+	}
+
+	@Inject(method = "tick", at = @At("TAIL"))
+	private void wilderWild$tick(CallbackInfo info) {
+		final Warden warden = Warden.class.cast(this);
+		final boolean diggingOrEmerging = this.isDiggingOrEmerging();
+		if (diggingOrEmerging) {
+			warden.xxa = 0;
+			warden.zza = 0;
+		}
+		if (this.wilderWild$hasDeathAnimation() && warden.getPose() == Pose.DYING) this.clientDiggingParticles(this.wilderWild$dyingAnimationState());
+		if ((warden.isInWater() || warden.isInLava())
+			&& (!warden.isEyeInFluid(FluidTags.WATER) || !warden.isEyeInFluid(FluidTags.LAVA))
+			&& this.horizontalCollision
+			&& !diggingOrEmerging
+			&& this.navigation.isInProgress()
+			&& this.navigation.getTargetPos() != null
+			&& this.navigation.getTargetPos().getY() > this.getBlockY()
+		) {
+			this.setDeltaMovement(this.getDeltaMovement().add(0, 0.05, 0));
+		}
+	}
+
+	@Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+	public void wilderWild$addAdditionalSaveData(ValueOutput output, CallbackInfo info) {
+		output.putInt("wilderDeathTicks", this.wilderWild$deathTicks);
+	}
+
+	@Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+	public void wilderWild$readAdditionalSaveData(ValueInput input, CallbackInfo info) {
+		this.wilderWild$deathTicks = input.getIntOr("wilderDeathTicks", 0);
+	}
+
+	@Inject(method = "handleEntityEvent", at = @At("HEAD"), cancellable = true)
+	private void wilderWild$handleEntityEvent(byte id, CallbackInfo info) {
+		if (id != (byte) 69420) return;
+		this.wilderWild$addAdditionalDeathParticles();
+		info.cancel();
+	}
+
+	@Inject(method = "getDefaultDimensions", at = @At("RETURN"), cancellable = true)
+	public void modifyDyingDimensions(Pose pose, CallbackInfoReturnable<EntityDimensions> info) {
+		if (this.isDiggingOrEmerging() || !this.wilderWild$hasDeathAnimation() || this.wilderWild$deathTicks <= 0) return;
+		info.setReturnValue(EntityDimensions.fixed(this.getType().getWidth(), 0.35F));
+	}
+
+	@Unique
+	public boolean wilderWild$hasDeathAnimation() {
+		return WWEntityConfig.WARDEN_DEATH_ANIMATION.get() || this.wilderWild$isStella();
+	}
+
+	@Unique
+	private AnimationState wilderWild$getDeathAnimationForSituation() {
+		return this.wilderWild$isStella() ? this.wilderWild$kirbyDeathAnimationState()
+			: (Warden.class.cast(this) instanceof SwimmingWardenInterface swim && swim.wilderWild$isSubmergedInWaterOrLava()
+			? this.wilderWild$swimmingDyingAnimationState() : this.wilderWild$dyingAnimationState());
+	}
+
+	@Unique
+	private void wilderWild$addAdditionalDeathParticles() {
+		for (int i = 0; i < 20; ++i) {
+			final double xd = this.random.nextGaussian() * 0.02D;
+			final double yd = this.random.nextGaussian() * 0.02D;
+			final double zd = this.random.nextGaussian() * 0.02D;
+			this.level().addParticle(ParticleTypes.SCULK_CHARGE_POP, this.getRandomX(1D), this.getY(), this.getRandomZ(1D), xd, yd, zd);
+			this.level().addParticle(ParticleTypes.SCULK_SOUL, this.getRandomX(1D), this.getY(), this.getRandomZ(1D), xd, yd, zd);
+		}
+	}
+
+	@Unique
+	@Override
+	public int wilderWild$getDeathTicks() {
+		return this.wilderWild$deathTicks;
+	}
+
+	@Unique
+	@Override
+	public void wilderWild$setDeathTicks(int i) {
+		this.wilderWild$deathTicks = i;
+	}
+}

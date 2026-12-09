@@ -20,7 +20,9 @@ package net.frozenblock.wilderwild;
 import net.fabricmc.api.ClientModInitializer;
 import net.frozenblock.wilderwild.networking.WWClientNetworking;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 @ClientOnly
 public final class WilderWildFabricClient implements ClientModInitializer {
 

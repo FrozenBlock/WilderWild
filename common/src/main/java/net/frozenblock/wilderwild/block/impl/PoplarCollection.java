@@ -24,9 +24,10 @@ import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.Group;
 import net.minecraft.world.level.material.MapColor;
 
-public record PoplarCollection<T>(T yellow, T orange, T red) {
+public record PoplarCollection<T>(T yellow, T orange, T red) implements Group<T> {
 	public static final PoplarCollection<DyeColor> DYE_COLORS = new PoplarCollection<>(DyeColor.YELLOW, DyeColor.ORANGE, DyeColor.RED);
 	public static final PoplarCollection<MapColor> MAP_COLORS = new PoplarCollection<>(MapColor.COLOR_YELLOW, MapColor.COLOR_ORANGE, MapColor.COLOR_RED);
 	public static final PoplarCollection<String> NAMES = DYE_COLORS.map(DyeColor::getName);
@@ -39,12 +40,14 @@ public record PoplarCollection<T>(T yellow, T orange, T red) {
 		return zipMap(NAMES, ids, (color, id) -> color + "_" + id);
 	}
 
+	@Override
 	public List<T> asList() {
 		final ImmutableList.Builder<T> builder = ImmutableList.builderWithExpectedSize(3);
 		this.forEach(builder::add);
 		return builder.build();
 	}
 
+	@Override
 	public void forEach(Consumer<T> consumer) {
 		consumer.accept(this.yellow);
 		consumer.accept(this.orange);
@@ -60,6 +63,7 @@ public record PoplarCollection<T>(T yellow, T orange, T red) {
 		};
 	}
 
+	@Override
 	public <U> PoplarCollection<U> map(Function<T, U> mapper) {
 		return new PoplarCollection<>(
 			mapper.apply(this.yellow),

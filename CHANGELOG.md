@@ -30,6 +30,8 @@ Put the changelog BELOW the dashes. ANYTHING ABOVE IS IGNORED.
   - Added a config option to toggle these new sounds.
 - Added new unique sounds for the Sea Lantern block.
   - Added a config option to toggle these new sounds.
+- Added the Potted Red Shrub block.
+- Added the `wilderwild:trial_chamber/small_melee/scorched/normal` and `wilderwild:trial_chamber/small_melee/scorched/ominous` Trial Spawner Configs.
 - Particles are now much more visibly affected by Wind Disturbances (Breezes, Wind Charges, Geysers, Geothermal Vents, etc.)
 - Seeding Dandelions now spawn Seed particles around themselves, based on the current Wind intensity.
 - The recipes for Gabbro Walls and Gabbro Brick Walls are now properly sorted into the Decorations category instead of Building Blocks.
@@ -43,7 +45,7 @@ Put the changelog BELOW the dashes. ANYTHING ABOVE IS IGNORED.
 - The speed at which Penguins move to meet each other has been slightly decreased.
 - The radius at which Penguins are considered to have met has been slightly increased.
 - Penguins will now be able to navigate through water far more efficiently, no longer veering far off from their intended paths or spinning in place instead of descending.
-- Added the `wilderwild:trial_chamber/small_melee/scorched/normal` and `wilderwild:trial_chamber/small_melee/scorched/ominous` Trial Spawner Configs.
+- Fixed a bug that caused Penguins to never stop moving while idle or swimming.
 - Fixed a bug that caused Axolotls to never stop moving while in water, and to hardly ever use their water idle animation. ([MC-231613](https://bugs.mojang.com/browse/MC/issues/MC-231613), [MC-225845](https://bugs.mojang.com/browse/MC/issues/MC-225845))
   - Added a config option to toggle this fix.
 - Axolotls and Baby Axolotls now move their heads as their look angle changes, matching Bedrock Edition. ([MC-226727](https://bugs.mojang.com/browse/MC/issues/MC-226272))
@@ -54,7 +56,6 @@ Put the changelog BELOW the dashes. ANYTHING ABOVE IS IGNORED.
   - Added a config option to toggle this fix.
 - Fixed a bug that cased Frogs to use a smaller shadow size than intended. ([MC-249840](https://bugs.mojang.com/browse/MC/issues/MC-249840))
   - Added a config option to toggle this fix.
-- Fixed a bug that caused Penguins to never stop moving while idle or swimming.
 - Floating Sculk Bubble particles are now visible behind Water with the Improved Transparency option disabled.
 - Termite particles are now visible behind Water with the Improved Transparency option disabled.
 - Coconut Splash particles are now visible behind Water with the Improved Transparency option disabled.
@@ -68,6 +69,7 @@ Put the changelog BELOW the dashes. ANYTHING ABOVE IS IGNORED.
     - `Default`: The new Grass Colors.
     - `Contrast`: The previous, slightly more contrasting Grass Colors.
     - `Brown`: A single shade of brown.
+- Added multiple secret experimental features...
 
 ### Worldgen
 - Completely reorganized and cleaned up Wilder Wild's worldgen.

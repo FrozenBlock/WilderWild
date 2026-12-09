@@ -27,15 +27,6 @@ pluginManagement {
 	}
 }
 
-val neoforgeSnapshotMaven = settings.providers.gradleProperty("neoforge_snapshot_maven").orNull
-if (!neoforgeSnapshotMaven.isNullOrBlank()) {
-    pluginManagement {
-        repositories {
-            maven(neoforgeSnapshotMaven) { name = "NeoForge Snapshots" }
-        }
-    }
-}
-
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version("+")
     id("net.frozenblock.triangle.helper") version("+")
@@ -49,7 +40,7 @@ rootProject.name = "Wilder Wild"
 
 object Constants {
     const val FABRIC: Boolean = true
-    const val NEOFORGE: Boolean = false
+    const val NEOFORGE: Boolean = true
 }
 
 include("ww-common")
@@ -71,7 +62,7 @@ localRepository("SimpleCopperPipesMC", "maven.modrinth:simple-copper-pipes", ena
 localRepository("FrozenLib",
     "net.frozenblock:frozenlib",
     prefix = "flib",
-    suffixes = listOf("common", "fabric"),
+    suffixes = listOf("common", "fabric", "neoforge"),
     multi = true,
     enabled = true
 )

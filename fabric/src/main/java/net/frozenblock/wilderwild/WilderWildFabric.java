@@ -23,7 +23,9 @@ import net.frozenblock.lib.entrypoint.api.FrozenModInitializer;
 import net.frozenblock.wilderwild.command.SpreadSculkCommand;
 import net.frozenblock.wilderwild.networking.WWNetworking;
 import net.frozenblock.wilderwild.registry.WWFabricBlocks;
+import org.jetbrains.annotations.ApiStatus;
 
+@ApiStatus.Internal
 public final class WilderWildFabric extends FrozenModInitializer {
 
 	public WilderWildFabric() {

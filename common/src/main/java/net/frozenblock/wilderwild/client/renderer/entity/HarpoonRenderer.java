@@ -24,7 +24,7 @@ import net.frozenblock.wilderwild.client.WWModelLayers;
 import net.frozenblock.wilderwild.client.model.object.projectile.HarpoonModel;
 import net.frozenblock.wilderwild.client.renderer.entity.state.HarpoonRenderState;
 import net.frozenblock.wilderwild.entity.projectile.arrow.Harpoon;
-import net.frozenblock.wilderwild.mixin.client.item.harpoon.EntityRendererAccessor;
+import net.frozenblock.wilderwild.mixin.client.projectile.harpoon.EntityRendererAccessor;
 import net.mehvahdjukaar.candlelight.api.ClientOnly;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.object.projectile.ArrowModel;

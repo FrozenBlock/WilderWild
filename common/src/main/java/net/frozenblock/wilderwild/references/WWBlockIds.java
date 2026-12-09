@@ -62,6 +62,7 @@ public final class WWBlockIds {
 	// VEGETATION
 	public static final ResourceKey<Block> POTTED_SHORT_GRASS = create("potted_short_grass");
 	public static final ResourceKey<Block> POTTED_BUSH = create("potted_bush");
+	public static final ResourceKey<Block> POTTED_RED_SHRUB = create("potted_red_shrub");
 	public static final ResourceKey<Block> POTTED_FIREFLY_BUSH = create("potted_firefly_bush");
 	public static final ResourceKey<Block> POTTED_SHORT_DRY_GRASS = create("potted_short_dry_grass");
 	public static final ResourceKey<Block> POTTED_TALL_DRY_GRASS = create("potted_tall_dry_grass");

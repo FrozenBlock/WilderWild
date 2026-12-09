@@ -24,9 +24,10 @@ import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.block.Group;
 import net.minecraft.world.level.material.MapColor;
 
-public record MesogleaCollection<T>(T pearlescentBlue, T pearlescentPurple, T blue, T pink, T red, T yellow, T lime) {
+public record MesogleaCollection<T>(T pearlescentBlue, T pearlescentPurple, T blue, T pink, T red, T yellow, T lime) implements Group<T> {
 	public static final MesogleaCollection<DyeColor> DYE_COLORS = new MesogleaCollection<>(
 		DyeColor.LIGHT_BLUE,
 		DyeColor.MAGENTA,
@@ -85,12 +86,14 @@ public record MesogleaCollection<T>(T pearlescentBlue, T pearlescentPurple, T bl
 		return zipMap(NAMES, ids, (color, id) -> id + "_" + color);
 	}
 
+	@Override
 	public List<T> asList() {
 		final ImmutableList.Builder<T> builder = ImmutableList.builderWithExpectedSize(3);
 		this.forEach(builder::add);
 		return builder.build();
 	}
 
+	@Override
 	public void forEach(Consumer<T> consumer) {
 		consumer.accept(this.pearlescentBlue);
 		consumer.accept(this.pearlescentPurple);
@@ -114,6 +117,7 @@ public record MesogleaCollection<T>(T pearlescentBlue, T pearlescentPurple, T bl
 		};
 	}
 
+	@Override
 	public <U> MesogleaCollection<U> map(Function<T, U> mapper) {
 		return new MesogleaCollection<>(
 			mapper.apply(this.pearlescentBlue),

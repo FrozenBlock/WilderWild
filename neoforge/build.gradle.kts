@@ -9,10 +9,7 @@ checkstyle {
     toolVersion = "10.20.2"
 }
 
-val mod_id: String by project
-val mod_version: String by project
 val subproject_prefix: String by project
-val minecraft_version: String by project
 val maven_group: String by project
 val archives_base_name: String by project
 
@@ -30,23 +27,10 @@ val iris_version: String by project
 val run_iris: String by project
 val shouldRunIris = run_iris == "true"
 
-val neoforgeSnapshotMaven = findProperty("neoforge_snapshot_maven") as String?
-
-base {
-    archivesName.set(archives_base_name)
-}
-
 group = maven_group
-
-tasks.jar {
-    archiveClassifier.set("neoforge")
-}
 
 repositories {
     maven("https://maven.neoforged.net/releases") { name = "NeoForged" }
-    if (!neoforgeSnapshotMaven.isNullOrBlank()) {
-        maven(neoforgeSnapshotMaven) { name = "NeoForge Snapshots" }
-    }
     flatDir {
         dirs("libs")
     }
@@ -78,7 +62,8 @@ dependencies {
     compileOnly("maven.modrinth:terrablender:$terrablender_version_neoforge")
 
     // Biolith
-    compileOnly("com.terraformersmc:biolith-neoforge:$biolith_version")
+    // FIXME: Wait for Biolith to update
+    compileOnly("com.terraformersmc:biolith-fabric:$biolith_version")
 
     // Sodium
     if (shouldRunSodium) {
@@ -93,7 +78,8 @@ dependencies {
     if (shouldRunIris)
         implementation("maven.modrinth:iris:$iris_version-neoforge")
     else
-        compileOnly("maven.modrinth:iris:$iris_version-neoforge")
+        // FIXME: Wait for Iris to update
+        compileOnly("maven.modrinth:iris:$iris_version-fabric")
 }
 
 val githubActions: Boolean = System.getenv("GITHUB_ACTIONS") == "true"
@@ -121,30 +107,24 @@ java {
 val sourcesJar: Jar by tasks
 val javadocJar: Jar by tasks
 
-artifacts {
-    archives(sourcesJar)
-    archives(javadocJar)
+val dev by configurations.creating {
+    isCanBeResolved = true
+    isCanBeConsumed = true
 }
 
-val changelogText = run {
-    val split = rootProject.file("CHANGELOG.md").readText().split("-----------------")
-    check(split.size == 2) { "Malformed changelog" }
-    split[1].trim()
+tasks {
+    artifacts {
+        archives(jar)
+        archives(sourcesJar)
+        add("dev", jar)
+    }
 }
 
 upload {
-    maven {
-        name.set("$mod_id-neoforge")
-    }
-
-    forEach {
-        changelog.set(changelogText)
-    }
-
     curseforge {
         dependencies {
             required("frozenlib")
-            optional("cloth-config")
+            required("cloth-config")
             optional("biolith")
             optional("simple-copper-pipes")
             optional("trailier-tales")
@@ -156,7 +136,7 @@ upload {
     modrinth {
         dependencies {
             required("frozenlib")
-            optional("cloth-config")
+            required("cloth-config")
             optional("biolith")
             optional("simple-copper-pipes")
             optional("trailier-tales")

@@ -170,6 +170,13 @@ public final class WWEnvironmentAttributeModifications {
 		);
 		registerMusic(
 			context,
+			"ice_caves",
+			WWBiomeTags.HAS_ICE_CAVES_MUSIC,
+			WWSoundEvents.MUSIC_BIOME_WILDER_ICE_CAVES,
+			WWAmbienceAndMiscConfig.WILDER_ICE_CAVES_MUSIC
+		);
+		registerMusic(
+			context,
 			"cherry_grove",
 			WWBiomeTags.HAS_CHERRY_GROVE_MUSIC,
 			WWSoundEvents.MUSIC_BIOME_WILDER_CHERRY_GROVES,
@@ -281,13 +288,6 @@ public final class WWEnvironmentAttributeModifications {
 			"snowy_dying_forest",
 			WWBiomeTags.HAS_SNOWY_DYING_FOREST_MUSIC,
 			WWSoundEvents.MUSIC_BIOME_SNOWY_DYING_FOREST,
-			ConfigPredicate.alwaysTrue()
-		);
-		registerMusic(
-			context,
-			"frozen_caves",
-			WWBiomeTags.HAS_ICE_CAVES_MUSIC,
-			WWSoundEvents.MUSIC_BIOME_WILDER_FROZEN_CAVES,
 			ConfigPredicate.alwaysTrue()
 		);
 		registerMusic(

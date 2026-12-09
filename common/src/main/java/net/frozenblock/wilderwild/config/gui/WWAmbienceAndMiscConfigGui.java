@@ -134,6 +134,7 @@ public final class WWAmbienceAndMiscConfigGui {
 			booleanEntry(builder, "wilder_ocean_music", WWAmbienceAndMiscConfig.WILDER_OCEAN_MUSIC),
 			booleanEntry(builder, "wilder_lush_caves_music", WWAmbienceAndMiscConfig.WILDER_LUSH_CAVES_MUSIC),
 			booleanEntry(builder, "wilder_dripstone_caves_music", WWAmbienceAndMiscConfig.WILDER_DRIPSTONE_CAVES_MUSIC),
+			booleanEntry(builder, "wilder_ice_caves_music", WWAmbienceAndMiscConfig.WILDER_ICE_CAVES_MUSIC),
 			booleanEntry(builder, "wilder_extra_music", WWAmbienceAndMiscConfig.WILDER_EXTRA_MUSIC),
 			booleanEntry(builder, "dan_music", WWAmbienceAndMiscConfig.DAN_MUSIC),
 			booleanEntry(builder, "ancient_city_music", WWAmbienceAndMiscConfig.ANCIENT_CITY_MUSIC),

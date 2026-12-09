@@ -676,6 +676,7 @@ public final class WWBlockTagsProvider extends FabricTagsProvider.BlockTagsProvi
 			.add(WWBlockIds.POTTED_PURPLE_HIBISCUS)
 			.add(WWBlockIds.POTTED_PINK_PETALS)
 			.add(WWBlockIds.POTTED_BUSH)
+			.add(WWBlockIds.POTTED_RED_SHRUB)
 			.add(WWBlockIds.POTTED_FIREFLY_BUSH)
 			.add(WWBlockIds.POTTED_SHORT_DRY_GRASS)
 			.add(WWBlockIds.POTTED_TALL_DRY_GRASS)

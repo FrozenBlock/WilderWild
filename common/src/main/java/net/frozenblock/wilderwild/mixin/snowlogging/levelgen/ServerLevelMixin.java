@@ -1,0 +1,84 @@
+/*
+ * Copyright 2025-2026 FrozenBlock
+ * This file is part of Wilder Wild.
+ *
+ * This program is free software; you can modify it under
+ * the terms of version 1 of the FrozenBlock Modding Oasis License
+ * as published by FrozenBlock Modding Oasis.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * FrozenBlock Modding Oasis License for more details.
+ *
+ * You should have received a copy of the FrozenBlock Modding Oasis License
+ * along with this program; if not, see <https://github.com/FrozenBlock/Licenses>.
+ */
+
+package net.frozenblock.wilderwild.mixin.snowlogging.levelgen;
+
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
+import com.llamalad7.mixinextras.sugar.ref.LocalIntRef;
+import net.frozenblock.wilderwild.block.snowlogging.SnowloggingUtil;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.Property;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+
+@Mixin(ServerLevel.class)
+public class ServerLevelMixin {
+
+	@WrapOperation(
+		method = "tickPrecipitation",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/level/block/state/BlockState;is(Ljava/lang/Object;)Z",
+			ordinal = 0
+		)
+	)
+	public boolean wilderWild$isSnowlogged(
+		BlockState instance, Object block, Operation<Boolean> original,
+		@Share("wilderWild$runSnowlogging") LocalBooleanRef runSnowlogging,
+		@Share("wilderWild$snowloggedLayers") LocalIntRef snowloggedLayers
+	) {
+		int layers = 0;
+		runSnowlogging.set(SnowloggingUtil.canSnowlog(instance) && (layers = SnowloggingUtil.getSnowLayers(instance)) < SnowloggingUtil.MAX_LAYERS);
+		snowloggedLayers.set(layers);
+		return runSnowlogging.get() || original.call(instance, block);
+	}
+
+	@WrapOperation(
+		method = "tickPrecipitation",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/level/block/state/BlockState;getValue(Lnet/minecraft/world/level/block/state/properties/Property;)Ljava/lang/Comparable;",
+			ordinal = 0
+		)
+	)
+	public Comparable<?> wilderWild$getSnowloggedLayers(
+		BlockState instance, Property<?> property, Operation<Comparable<?>> original,
+		@Share("wilderWild$runSnowlogging") LocalBooleanRef runSnowlogging,
+		@Share("wilderWild$snowloggedLayers") LocalIntRef snowloggedLayers
+	) {
+		return runSnowlogging.get() ? snowloggedLayers.get() : original.call(instance, property);
+	}
+
+	@WrapOperation(
+		method = "tickPrecipitation",
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/level/block/state/BlockState;setValue(Lnet/minecraft/world/level/block/state/properties/Property;Ljava/lang/Comparable;)Ljava/lang/Object;",
+			ordinal = 0
+		)
+	)
+	public Object wilderWild$setSnowloggedLayers(
+		BlockState instance, Property<?> property, Comparable<?> comparable, Operation<Object> original,
+		@Share("wilderWild$runSnowlogging") LocalBooleanRef runSnowlogging
+	) {
+		return original.call(instance, runSnowlogging.get() ? SnowloggingUtil.SNOW_LAYERS : property, comparable);
+	}
+}

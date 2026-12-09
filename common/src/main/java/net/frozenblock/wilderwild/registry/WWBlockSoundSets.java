@@ -147,7 +147,7 @@ public final class WWBlockSoundSets {
 		context.register(SCORCHED_SAND, new BlockSoundSet(0.8F, 1F, WWSoundEvents.SCORCHED_SAND));
 		context.register(PRISMARINE, new BlockSoundSet(WWSoundEvents.PRISMARINE));
 		context.register(PRISMARINE_BRICKS, new BlockSoundSet(WWSoundEvents.PRISMARINE_BRICKS));
-		context.register(DARK_PRISMARINE, new BlockSoundSet(1F, 1.15F, WWSoundEvents.PRISMARINE_BRICKS));
+		context.register(DARK_PRISMARINE, new BlockSoundSet(1F, 1.25F, WWSoundEvents.PRISMARINE_BRICKS));
 		context.register(SEA_LANTERN, new BlockSoundSet(WWSoundEvents.SEA_LANTERN));
 		context.register(MESOGLEA_TORCH, new BlockSoundSet(0.9F, 1F, WWSoundEvents.MESOGLEA_TORCH));
 		context.register(REINFORCED_DEEPSLATE, new BlockSoundSet(WWSoundEvents.REINFORCED_DEEPSLATE));

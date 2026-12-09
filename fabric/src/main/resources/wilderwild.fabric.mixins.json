@@ -5,19 +5,14 @@
   "compatibilityLevel": "JAVA_25",
   "plugin": "net.frozenblock.wilderwild.mixin.WilderWildMixinPlugin",
   "mixins": [
-    "datagen.AbandonedCampStructurePoolsMixin",
-    "datagen.BlocksMixin",
-    "datagen.FeatureFlagsMixin",
-    "datagen.ItemsMixin",
-    "item.brush.BrushItemMixin",
-    "item.instrument.InstrumentItemMixin",
-    "warden.EntityFluidInteractionMixin",
-    "worldgen.structure.SwampHutPieceMixin"
+    "datagen.fabric.AbandonedCampStructurePoolsMixin",
+    "datagen.fabric.BlocksMixin",
+    "datagen.fabric.FeatureFlagsMixin",
+    "datagen.fabric.ItemsMixin"
   ],
   "client": [
-    "client.sodium.BlockRendererMixin",
-    "datagen.client.BlockModelGeneratorsMixin",
-    "snowlogging.client.ClientLevelMixin"
+    "client.datagen.fabric.BlockModelGeneratorsMixin",
+    "client.snowlogging.sodium.fabric.BlockRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1
