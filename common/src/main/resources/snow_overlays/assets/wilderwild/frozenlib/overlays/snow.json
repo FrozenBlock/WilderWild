@@ -1,0 +1,22 @@
+{
+  "blocks": [
+    "minecraft:snow"
+  ],
+  "connects_to": [
+    "minecraft:snow",
+    "minecraft:snow_block",
+    "minecraft:powder_snow"
+  ],
+  "casts": [
+    {
+      "toward": [
+        "down_sides"
+      ],
+      "faces": [
+        "side"
+      ],
+      "texture": "minecraft:block/grass_block_snow",
+      "depth": 5
+    }
+  ]
+}

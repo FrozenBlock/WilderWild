@@ -1,0 +1,11 @@
+{
+  "type": "block",
+  "embeds": {
+    "inside": [
+      "$waterloggable",
+      "#frozenlib:embeds_water",
+      "#frozenlib:divides_fluids",
+      "#frozenlib:water_flows_through"
+    ]
+  }
+}

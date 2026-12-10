@@ -1,0 +1,24 @@
+{
+  "blocks": [
+    "wilderwild:datura",
+    "wilderwild:milkweed",
+    "wilderwild:cattail",
+    "wilderwild:shrub",
+    "wilderwild:frozen_tall_grass",
+    "wilderwild:frozen_large_fern"
+  ],
+  "connect": [
+    {
+      "when": {
+        "half": "lower"
+      },
+      "to": "up"
+    },
+    {
+      "when": {
+        "half": "upper"
+      },
+      "to": "down"
+    }
+  ]
+}

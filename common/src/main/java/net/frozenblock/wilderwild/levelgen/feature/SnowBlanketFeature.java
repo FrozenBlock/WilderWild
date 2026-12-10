@@ -19,8 +19,8 @@ package net.frozenblock.wilderwild.levelgen.feature;
 
 import com.mojang.serialization.MapCodec;
 import java.util.Optional;
+import net.frozenblock.lib.embedding.api.EmbeddedWeather;
 import net.frozenblock.wilderwild.block.impl.SnowyBlockUtil;
-import net.frozenblock.wilderwild.block.snowlogging.SnowloggingUtil;
 import net.frozenblock.wilderwild.tag.WWBlockTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -74,14 +74,10 @@ public final class SnowBlanketFeature implements Feature {
 		final Biome biome = optionalBiomeHolder.orElse(level.getBiome(mutable1)).value();
 		if (cancelIfCantSnow && biome.warmEnoughToRain(mutable1, level.getSeaLevel())) return SnowGenerationState.CANCEL;
 
-		if (!biome.shouldSnow(level, mutable1)) return SnowGenerationState.CONTINUE;
+		if (!EmbeddedWeather.shouldSnow(biome, level, mutable1)) return SnowGenerationState.CONTINUE;
 
-		final BlockState replacingState = SnowyBlockUtil.replaceWithSnowyEquivalent(level, level.getBlockState(mutable1), mutable1);
-		if (SnowloggingUtil.canSnowlog(replacingState) && !SnowloggingUtil.isSnowlogged(replacingState)) {
-			level.setBlock(mutable1, replacingState.setValue(SnowloggingUtil.SNOW_LAYERS, 1), Block.UPDATE_CLIENTS);
-		} else {
-			level.setBlock(mutable1, Blocks.SNOW.defaultBlockState(), Block.UPDATE_CLIENTS);
-		}
+		SnowyBlockUtil.replaceWithSnowyEquivalent(level, level.getBlockState(mutable1), mutable1);
+		EmbeddedWeather.snow(level, mutable1, Blocks.SNOW.defaultBlockState(), Block.UPDATE_CLIENTS);
 
 		final BlockState belowState = level.getBlockState(mutable2.setWithOffset(mutable1, Direction.DOWN));
 		if (belowState.hasProperty(BlockStateProperties.SNOWY)) {
@@ -130,8 +126,8 @@ public final class SnowBlanketFeature implements Feature {
 					final Holder<Biome> lowerBiomeHolder = level.getBiome(mutableSnowPos);
 
 					mutableIcePos.setWithOffset(mutableSnowPos, Direction.DOWN);
-					if (lowerBiomeHolder.value().shouldFreeze(level, mutableIcePos, false)) {
-						level.setBlock(mutableIcePos, Blocks.ICE.defaultBlockState(), Block.UPDATE_CLIENTS);
+					if (EmbeddedWeather.shouldFreeze(lowerBiomeHolder.value(), level, mutableIcePos, false)) {
+						EmbeddedWeather.freeze(level, mutableIcePos, Blocks.ICE.defaultBlockState(), Block.UPDATE_CLIENTS);
 					}
 
 					final Optional<Holder<Biome>> optionalBiomeHolder = biomeHolder.equals(lowerBiomeHolder) ? Optional.of(biomeHolder) : Optional.empty();

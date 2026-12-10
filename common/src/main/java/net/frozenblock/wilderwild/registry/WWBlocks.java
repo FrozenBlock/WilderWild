@@ -26,6 +26,7 @@ import net.frozenblock.lib.block.api.fire.FlammableBlockRegistry;
 import net.frozenblock.lib.block.api.registry.BlockSetTypeBuilder;
 import net.frozenblock.lib.block.api.registry.WoodTypeBuilder;
 import net.frozenblock.lib.block.api.storage.hopper.HopperApi;
+import net.frozenblock.lib.embedding.api.EmbeddedBlocks;
 import net.frozenblock.lib.event.api.events.PlayerBlockBreakEvents;
 import net.frozenblock.lib.item.api.bonemeal.BoneMealApi;
 import net.frozenblock.lib.platform.api.registry.DeferredBlock;
@@ -86,7 +87,6 @@ import net.frozenblock.wilderwild.block.WideFlowerBlock;
 import net.frozenblock.wilderwild.block.impl.MapleCollection;
 import net.frozenblock.wilderwild.block.impl.MesogleaCollection;
 import net.frozenblock.wilderwild.block.impl.PoplarCollection;
-import net.frozenblock.wilderwild.block.snowlogging.SnowloggingUtil;
 import net.frozenblock.wilderwild.block.state.properties.FroglightType;
 import net.frozenblock.wilderwild.config.WWBlockConfig;
 import net.frozenblock.wilderwild.data.worldgen.placement.WWVegetationPlacements;
@@ -1399,15 +1399,9 @@ public final class WWBlocks {
 
 	@ApiStatus.Internal
 	public static void init() {
+		EmbeddedBlocks.registerLegacyLayerProperty("snow_layers", Blocks.SNOW);
+
 		PlayerBlockBreakEvents.BEFORE.register((level, player, pos, state, blockEntity) -> {
-			if (SnowloggingUtil.isSnowlogged(state)) {
-				level.setBlockAndUpdate(pos, state.setValue(SnowloggingUtil.SNOW_LAYERS, 0));
-
-				final BlockState snowState = SnowloggingUtil.getSnowEquivalent(state);
-				PlayerBlockBreakEvents.onDestroyLoggedBlock(level, player, pos, snowState, blockEntity);
-				return false;
-			}
-
 			if (state.getBlock() instanceof EchoGlassBlock && EchoGlassBlock.canDamage(state) && !player.getAbilities().instabuild) {
 				if (EnchantmentHelper.hasTag(player.getMainHandItem(), WWEnchantmentTags.PREVENTS_ECHO_GLASS_CRACKING)) return true;
 				EchoGlassBlock.setDamagedState(level, pos, state, player);

@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "minecraft:block/sandstone_bottom",
+    "side": "wilderwild:block/sandstone_slab_side",
+    "top": "minecraft:block/sandstone_top"
+  }
+}

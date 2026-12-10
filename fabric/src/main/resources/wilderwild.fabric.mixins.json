@@ -11,8 +11,7 @@
     "datagen.fabric.ItemsMixin"
   ],
   "client": [
-    "client.datagen.fabric.BlockModelGeneratorsMixin",
-    "client.snowlogging.sodium.fabric.BlockRendererMixin"
+    "client.datagen.fabric.BlockModelGeneratorsMixin"
   ],
   "injectors": {
     "defaultRequire": 1
