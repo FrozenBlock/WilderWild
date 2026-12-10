@@ -20,8 +20,8 @@ package net.frozenblock.wilderwild.data.tag;
 import java.util.concurrent.CompletableFuture;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
-import net.frozenblock.lib.embedding.api.EmbedFamilies;
-import net.frozenblock.lib.embedding.api.EmbedTags;
+import net.frozenblock.lib.embedding.api.BlockEmbedFamilies;
+import net.frozenblock.lib.embedding.api.FrozenLibEmbedBlockTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.tags.BlockTags;
@@ -35,7 +35,7 @@ public final class WWEmbeddingTagsProviders {
 
 		@Override
 		protected void addTags(HolderLookup.Provider arg) {
-			this.builder(EmbedFamilies.SNOW_LAYER_MEMBERS)
+			this.builder(BlockEmbedFamilies.SNOW_LAYER_MEMBERS)
 				.add(BlockItemIds.SNOW);
 		}
 	}
@@ -47,7 +47,7 @@ public final class WWEmbeddingTagsProviders {
 
 		@Override
 		protected void addTags(HolderLookup.Provider arg) {
-			this.builder(EmbedTags.EMBEDS_WATER)
+			this.builder(FrozenLibEmbedBlockTags.EMBEDS_WATER)
 				.addOptionalTag(BlockTags.FENCE_GATES)
 				.addOptionalTag(BlockTags.DOORS)
 				.addOptionalTag(BlockTags.BEDS)
@@ -56,7 +56,7 @@ public final class WWEmbeddingTagsProviders {
 				.add(BlockItemIds.BELL, BlockItemIds.LECTERN, BlockItemIds.HOPPER, BlockItemIds.GRINDSTONE, BlockItemIds.STONECUTTER)
 				.add(BlockItemIds.ENCHANTING_TABLE, BlockItemIds.BREWING_STAND, BlockItemIds.COMPOSTER, BlockItemIds.END_ROD, BlockItemIds.DAYLIGHT_DETECTOR);
 
-			this.builder(EmbedTags.WATER_FLOWS_THROUGH)
+			this.builder(FrozenLibEmbedBlockTags.WATER_FLOWS_THROUGH)
 				.add(BlockItemIds.COBWEB);
 		}
 	}
