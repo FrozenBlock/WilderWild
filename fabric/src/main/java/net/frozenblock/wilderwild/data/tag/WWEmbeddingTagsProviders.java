@@ -22,11 +22,25 @@ import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.frozenblock.lib.embedding.api.BlockEmbedFamilies;
 import net.frozenblock.lib.embedding.api.FrozenLibEmbedBlockTags;
+import net.frozenblock.wilderwild.data.frozenlib.WWEmbedFamilyProviders;
+import net.frozenblock.wilderwild.tag.WWBlockItemTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.tags.BlockTags;
 
 public final class WWEmbeddingTagsProviders {
+
+	public static final class MesogleaLogging extends FabricTagsProvider.BlockTagsProvider {
+		public MesogleaLogging(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+			super(output, registries);
+		}
+
+		@Override
+		protected void addTags(HolderLookup.Provider arg) {
+			this.builder(WWEmbedFamilyProviders.MESOGLEA_MEMBERS)
+				.forceAddTag(WWBlockItemTags.MESOGLEA.block());
+		}
+	}
 
 	public static final class Snowlogging extends FabricTagsProvider.BlockTagsProvider {
 		public Snowlogging(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registries) {

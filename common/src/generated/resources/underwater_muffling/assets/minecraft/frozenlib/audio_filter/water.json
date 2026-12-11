@@ -1,0 +1,15 @@
+{
+  "condition": {
+    "type": "fluid",
+    "fluid": "#minecraft:water"
+  },
+  "except": [
+    "minecraft:ambient.underwater.enter",
+    "minecraft:ambient.underwater.exit",
+    "wilderwild:ambient.mesoglea.enter",
+    "wilderwild:ambient.mesoglea.exit"
+  ],
+  "gain": 0.8,
+  "gain_hf": 0.02,
+  "slot": "medium"
+}

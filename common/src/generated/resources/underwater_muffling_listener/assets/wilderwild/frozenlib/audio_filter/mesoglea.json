@@ -1,0 +1,17 @@
+{
+  "condition": {
+    "type": "water_like",
+    "water_like_type": "wilderwild:mesoglea"
+  },
+  "except": [
+    "minecraft:ambient.underwater.enter",
+    "minecraft:ambient.underwater.exit",
+    "wilderwild:ambient.mesoglea.enter",
+    "wilderwild:ambient.mesoglea.exit"
+  ],
+  "gain": 0.6,
+  "gain_hf": 0.008,
+  "priority": 10,
+  "slot": "medium",
+  "tested_at": "listener"
+}
