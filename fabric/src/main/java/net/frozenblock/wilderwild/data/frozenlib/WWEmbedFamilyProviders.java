@@ -74,9 +74,18 @@ public final class WWEmbedFamilyProviders {
 					EmbedEntry.tag(BlockTags.FENCES),
 					EmbedEntry.tag(BlockTags.FENCE_GATES),
 					EmbedEntry.tag(BlockTags.WALLS),
+					EmbedEntry.tag(BlockTags.COPPER_CHESTS),
+					EmbedEntry.block(BlockItemIds.BAMBOO.block()),
+					EmbedEntry.block(BlockIds.BAMBOO_SAPLING),
+					EmbedEntry.block(BlockItemIds.CHEST.block()),
+					EmbedEntry.block(BlockItemIds.COBWEB.block()),
+					EmbedEntry.block(BlockItemIds.ENDER_CHEST.block()),
 					EmbedEntry.block(BlockItemIds.ICICLE.block()),
+					EmbedEntry.block(BlockItemIds.SHELF_MUSHROOM.block()),
 					EmbedEntry.block(BlockItemIds.SUGAR_CANE.block()),
-					EmbedEntry.block(BlockItemIds.VINE.block())
+					EmbedEntry.block(BlockItemIds.TRAPPED_CHEST.block()),
+					EmbedEntry.block(BlockItemIds.VINE.block()),
+					EmbedEntry.block(WWBlockItemIds.STONE_CHEST.block())
 				)
 				.neverEmbeds(
 					EmbedRole.LAYER,

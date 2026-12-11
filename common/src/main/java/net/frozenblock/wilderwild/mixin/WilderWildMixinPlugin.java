@@ -65,6 +65,7 @@ public final class WilderWildMixinPlugin implements IMixinConfigPlugin {
 		if (mixinClassName.contains("mixin.block.sculk_spread.")) return this.mixinsConfig.block_sculk_spread;
 		if (mixinClassName.contains("mixin.block.sound.")) return this.mixinsConfig.block_sound;
 		if (mixinClassName.contains("mixin.block.spawner.")) return this.mixinsConfig.block_spawner;
+		if (mixinClassName.contains("mixin.block.sugar_cane.")) return this.mixinsConfig.block_sugar_cane;
 		if (mixinClassName.contains("mixin.block.termite.")) return this.mixinsConfig.block_termite;
 		// DATAFIX
 		if (mixinClassName.contains("mixin.datafix.boat.")) return this.mixinsConfig.datafix_boat;

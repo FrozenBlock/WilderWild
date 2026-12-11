@@ -23,8 +23,10 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.frozenblock.lib.embedding.api.BlockEmbedFamilies;
 import net.frozenblock.lib.embedding.api.FrozenLibEmbedBlockTags;
 import net.frozenblock.wilderwild.data.frozenlib.WWEmbedFamilyProviders;
+import net.frozenblock.wilderwild.references.WWBlockItemIds;
 import net.frozenblock.wilderwild.tag.WWBlockItemTags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.references.BlockIds;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.tags.BlockTags;
 
@@ -67,11 +69,22 @@ public final class WWEmbeddingTagsProviders {
 				.addOptionalTag(BlockTags.BEDS)
 				.addOptionalTag(BlockTags.ANVIL)
 				.addOptionalTag(BlockTags.FLOWER_POTS)
+				.addOptionalTag(BlockTags.STAIRS)
+				.addOptionalTag(BlockTags.SLABS)
+				.addOptionalTag(BlockTags.FENCES)
+				.addOptionalTag(BlockTags.PRESSURE_PLATES)
+				.addOptionalTag(BlockTags.COPPER_CHESTS)
 				.add(BlockItemIds.BELL, BlockItemIds.LECTERN, BlockItemIds.HOPPER, BlockItemIds.GRINDSTONE, BlockItemIds.STONECUTTER)
-				.add(BlockItemIds.ENCHANTING_TABLE, BlockItemIds.BREWING_STAND, BlockItemIds.COMPOSTER, BlockItemIds.END_ROD, BlockItemIds.DAYLIGHT_DETECTOR);
+				.add(BlockItemIds.ENCHANTING_TABLE, BlockItemIds.BREWING_STAND, BlockItemIds.COMPOSTER, BlockItemIds.END_ROD, BlockItemIds.DAYLIGHT_DETECTOR)
+				.add(BlockItemIds.CHEST, BlockItemIds.TRAPPED_CHEST, BlockItemIds.ENDER_CHEST, WWBlockItemIds.STONE_CHEST)
+				.forceAddTag(WWBlockItemTags.HOLLOWED_LOGS.block())
+				.forceAddTag(WWBlockItemTags.STRIPPED_HOLLOWED_LOGS.block());
 
 			this.builder(FrozenLibEmbedBlockTags.WATER_FLOWS_THROUGH)
-				.add(BlockItemIds.COBWEB);
+				.addOptionalTag(BlockTags.CHAINS)
+				.addOptionalTag(BlockTags.LEAVES)
+				.add(BlockItemIds.COBWEB.block(), BlockItemIds.BIG_DRIPLEAF.block(), BlockIds.BIG_DRIPLEAF_STEM, BlockItemIds.SMALL_DRIPLEAF.block(), BlockItemIds.SUGAR_CANE.block())
+				.add(WWBlockItemIds.TUMBLEWEED, WWBlockItemIds.CATTAIL, WWBlockItemIds.BARNACLES);
 		}
 	}
 

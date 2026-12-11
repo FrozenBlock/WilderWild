@@ -43,6 +43,7 @@
     "block.sound.FenceGateBlockMixin",
     "block.sound.TrapDoorBlockMixin",
     "block.spawner.BaseSpawnerMixin",
+    "block.sugar_cane.SugarCaneBlockMixin",
     "block.termite.RotatedPillarBlockMixin",
     "datafix.boat.BoatSplitFixMixin",
     "datafix.boat.V4067Mixin",

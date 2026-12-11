@@ -54,6 +54,7 @@ public final class WWMixinsConfig {
 	public boolean block_sculk_spread = true;
 	public boolean block_sound = true;
 	public boolean block_spawner = true;
+	public boolean block_sugar_cane = true;
 	public boolean block_termite = true;
 	// DATAFIX
 	public boolean datafix_boat = true;

@@ -26,6 +26,7 @@ import net.frozenblock.lib.embedding.api.overlay.BlockOverlayFile;
 import net.frozenblock.wilderwild.WWConstants;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.references.BlockIds;
 import net.minecraft.references.BlockItemId;
 import net.minecraft.references.BlockItemIds;
 import net.minecraft.resources.Identifier;
@@ -92,6 +93,7 @@ public final class WWBlockOverlayProviders {
 				.connectsTo(BlockList.of(BlockItemIds.SNOW.block(), BlockItemIds.SNOW_BLOCK.block(), BlockItemIds.POWDER_SNOW.block()))
 				.cast(BlockOverlayFile.Cast.toward(BlockOverlayFile.Toward.DOWN_SIDES)
 					.faces(BlockOverlayFile.Face.SIDE)
+					.notOnto(BlockList.of(BlockItemIds.VINE.block(), BlockItemIds.SEAGRASS.block(), BlockIds.TALL_SEAGRASS))
 					.texture(Identifier.withDefaultNamespace("block/grass_block_snow"), 5)));
 		}
 	}
