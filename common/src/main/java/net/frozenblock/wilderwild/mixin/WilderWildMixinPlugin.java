@@ -45,6 +45,7 @@ public final class WilderWildMixinPlugin implements IMixinConfigPlugin {
 	@Override
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
 		if (mixinClassName.contains(".datagen.")) return FrozenLibEarlyConstants.IS_DATAGEN;
+		if (targetClassName.startsWith("net.caffeinemc.mods.sodium.") && !FrozenLibEarlyConstants.HAS_SODIUM) return false;
 
 		// COMMON
 		// BLOCK
@@ -64,6 +65,7 @@ public final class WilderWildMixinPlugin implements IMixinConfigPlugin {
 		if (mixinClassName.contains("mixin.block.sculk_spread.")) return this.mixinsConfig.block_sculk_spread;
 		if (mixinClassName.contains("mixin.block.sound.")) return this.mixinsConfig.block_sound;
 		if (mixinClassName.contains("mixin.block.spawner.")) return this.mixinsConfig.block_spawner;
+		if (mixinClassName.contains("mixin.block.sugar_cane.")) return this.mixinsConfig.block_sugar_cane;
 		if (mixinClassName.contains("mixin.block.termite.")) return this.mixinsConfig.block_termite;
 		// DATAFIX
 		if (mixinClassName.contains("mixin.datafix.boat.")) return this.mixinsConfig.datafix_boat;
@@ -94,16 +96,12 @@ public final class WilderWildMixinPlugin implements IMixinConfigPlugin {
 		if (mixinClassName.contains("mixin.projectile.arrow.")) return this.mixinsConfig.projectile_arrow;
 		if (mixinClassName.contains("mixin.projectile.harpoon.")) return this.mixinsConfig.projectile_harpoon;
 		if (mixinClassName.contains("mixin.projectile.thrown.")) return this.mixinsConfig.projectile_thrown;
-		// SNOWLOGGING
-		if (mixinClassName.contains("mixin.snowlogging.")) return this.mixinsConfig.snowlogging && !FrozenLibEarlyConstants.IS_DATAGEN;
 		// TRAILIER TALES
 		if (mixinClassName.contains("mixin.trailiertales.")) return this.mixinsConfig.trailiertales;
 		// WIND
 		if (mixinClassName.contains("mixin.wind.entity.")) return this.mixinsConfig.wind_entity;
 
 		// CLIENT
-		// SODIUM
-		if (mixinClassName.contains(".sodium.")) return this.mixinsConfig.client_sodium && FrozenLibEarlyConstants.HAS_SODIUM;
 		// BLOCK
 		if (mixinClassName.contains("mixin.client.block.block_break.")) return this.mixinsConfig.client_block_block_break;
 		if (mixinClassName.contains("mixin.client.block.ice.")) return this.mixinsConfig.client_block_ice;
@@ -122,8 +120,6 @@ public final class WilderWildMixinPlugin implements IMixinConfigPlugin {
 		if (mixinClassName.contains("mixin.client.item.crossbow.")) return this.mixinsConfig.client_item_crossbow;
 		// PROJECTILE
 		if (mixinClassName.contains("mixin.client.projectile.harpoon.")) return this.mixinsConfig.client_projectile_harpoon;
-		// SNOWLOGGING
-		if (mixinClassName.contains("mixin.client.snowlogging.")) return this.mixinsConfig.client_snowlogging;
 		// WIND
 		if (mixinClassName.contains("mixin.client.wind.cloud.")) return this.mixinsConfig.client_wind_cloud;
 		if (mixinClassName.contains("mixin.client.wind.particle.")) return this.mixinsConfig.client_wind_particle;

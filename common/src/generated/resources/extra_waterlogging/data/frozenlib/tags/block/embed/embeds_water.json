@@ -1,0 +1,60 @@
+{
+  "values": [
+    {
+      "id": "#minecraft:fence_gates",
+      "required": false
+    },
+    {
+      "id": "#minecraft:doors",
+      "required": false
+    },
+    {
+      "id": "#minecraft:beds",
+      "required": false
+    },
+    {
+      "id": "#minecraft:anvil",
+      "required": false
+    },
+    {
+      "id": "#minecraft:flower_pots",
+      "required": false
+    },
+    {
+      "id": "#minecraft:stairs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:slabs",
+      "required": false
+    },
+    {
+      "id": "#minecraft:fences",
+      "required": false
+    },
+    {
+      "id": "#minecraft:pressure_plates",
+      "required": false
+    },
+    {
+      "id": "#minecraft:copper_chests",
+      "required": false
+    },
+    "minecraft:bell",
+    "minecraft:lectern",
+    "minecraft:hopper",
+    "minecraft:grindstone",
+    "minecraft:stonecutter",
+    "minecraft:enchanting_table",
+    "minecraft:brewing_stand",
+    "minecraft:composter",
+    "minecraft:end_rod",
+    "minecraft:daylight_detector",
+    "minecraft:chest",
+    "minecraft:trapped_chest",
+    "minecraft:ender_chest",
+    "wilderwild:stone_chest",
+    "#wilderwild:hollowed_logs",
+    "#wilderwild:stripped_hollowed_logs"
+  ]
+}

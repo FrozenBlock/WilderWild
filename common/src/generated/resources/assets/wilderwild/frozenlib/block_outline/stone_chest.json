@@ -1,0 +1,25 @@
+{
+  "blocks": [
+    "wilderwild:stone_chest"
+  ],
+  "connect": [
+    {
+      "to": {
+        "property": "facing",
+        "turn": "clockwise"
+      },
+      "when": {
+        "type": "left"
+      }
+    },
+    {
+      "to": {
+        "property": "facing",
+        "turn": "counterclockwise"
+      },
+      "when": {
+        "type": "right"
+      }
+    }
+  ]
+}

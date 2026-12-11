@@ -20,10 +20,13 @@ package net.frozenblock.wilderwild.mixin.item.instrument;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import net.frozenblock.lib.sound.api.predicate.SoundPredicateTypes;
-import net.frozenblock.lib.sound.impl.networking.FrozenLibSoundPackets;
+import net.frozenblock.lib.sound.api.bound.BoundSoundConditions;
+import net.frozenblock.lib.sound.api.bound.BoundSoundSettings;
+import net.frozenblock.lib.sound.api.bound.BoundSounds;
+import net.frozenblock.wilderwild.WWConstants;
 import net.frozenblock.wilderwild.config.WWItemConfig;
-import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.Entity;
@@ -32,10 +35,14 @@ import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(InstrumentItem.class)
 public final class InstrumentItemMixin {
+
+	@Unique
+	private static final Identifier WILDERWILD$INSTRUMENT_SOUND = WWConstants.id("instrument");
 
 	@WrapOperation(
 		method = "play",
@@ -49,16 +56,14 @@ public final class InstrumentItemMixin {
 	) {
 		if (WWItemConfig.RESTRICT_INSTRUMENT_SOUNDS.get()) {
 			if (level.isClientSide()) return;
-
-			FrozenLibSoundPackets.createAndSendMovingRestrictionSound(
-				level,
-				except,
-				Holder.direct(sound),
+			BoundSounds.play(
+				sourceEntity,
+				WILDERWILD$INSTRUMENT_SOUND,
+				BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound),
 				source,
 				volume,
 				pitch,
-				SoundPredicateTypes.USING_INSTRUMENT.asHolder(),
-				true
+				BoundSoundSettings.oneShot().keepWhile(BoundSoundConditions.USING_ITEM)
 			);
 			return;
 		}

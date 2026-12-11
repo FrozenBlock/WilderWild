@@ -101,13 +101,6 @@ public final class WWBlockConfigGui {
 			booleanEntry(builder, "brittle_ice_shatters_from_projectile", WWBlockConfig.BRITTLE_ICE_SHATTERS_FROM_PROJECTILE)
 		);
 
-		// SNOWLOGGING
-		createSubCategory(builder, category, text("snowlogging"), tooltip("snowlogging"),
-			booleanEntry(builder, "allow_snowlogging", WWBlockConfig.SNOWLOGGING),
-			booleanEntry(builder, "snowlog_walls", WWBlockConfig.SNOWLOG_BLOCKADES),
-			booleanEntry(builder, "natural_snowlogging", WWBlockConfig.NATURAL_SNOWLOGGING)
-		);
-
 		// FIRE
 		createSubCategory(builder, category, text("fire"), tooltip("fire"),
 			booleanEntry(builder, "extra_magma_particles", WWBlockConfig.FIRE_EXTRA_MAGMA_PARTICLES),
@@ -144,6 +137,24 @@ public final class WWBlockConfigGui {
 			booleanEntry(builder, "sapling_sounds", WWBlockConfig.SAPLING_SOUNDS),
 			booleanEntry(builder, "sugar_cane_sounds", WWBlockConfig.SUGAR_CANE_SOUNDS),
 			booleanEntry(builder, "wither_rose_sounds", WWBlockConfig.WITHER_ROSE_SOUNDS)
+		);
+
+		// SNOWLOGGING
+		createSubCategory(builder, category, text("snowlogging"), tooltip("snowlogging"),
+			booleanEntry(builder, "allow_snowlogging", WWBlockConfig.SNOWLOGGING)
+		);
+
+		// WATERLOGGING
+		createSubCategory(builder, category, text("waterlogging"), tooltip("waterlogging"),
+			booleanEntry(builder, "extra_waterlogging", WWBlockConfig.EXTRA_WATERLOGGING),
+			booleanEntry(builder, "waterlogged_freezing", WWBlockConfig.WATERLOGGED_FREEZING),
+			booleanEntry(builder, "mesoglea_logging", WWBlockConfig.MESOGLEA_LOGGING)
+		);
+
+		// BLOCK OVERLAYS
+		createSubCategory(builder, category, text("block_overlays"), tooltip("block_overlays"),
+			booleanEntry(builder, "sandstone_overlays", WWBlockConfig.SANDSTONE_OVERLAYS),
+			booleanEntry(builder, "snow_overlays", WWBlockConfig.SNOW_OVERLAYS)
 		);
 	}
 }

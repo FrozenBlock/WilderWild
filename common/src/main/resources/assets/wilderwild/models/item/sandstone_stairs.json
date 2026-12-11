@@ -1,0 +1,9 @@
+{
+  "parent": "wilderwild:item/banded_stairs",
+  "textures": {
+    "bottom": "minecraft:block/sandstone_bottom",
+    "side": "minecraft:block/sandstone",
+    "slab_side": "wilderwild:block/sandstone_slab_side",
+    "top": "minecraft:block/sandstone_top"
+  }
+}

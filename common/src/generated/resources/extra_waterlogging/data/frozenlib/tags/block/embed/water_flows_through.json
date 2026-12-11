@@ -1,0 +1,20 @@
+{
+  "values": [
+    {
+      "id": "#minecraft:chains",
+      "required": false
+    },
+    {
+      "id": "#minecraft:leaves",
+      "required": false
+    },
+    "minecraft:cobweb",
+    "minecraft:big_dripleaf",
+    "minecraft:big_dripleaf_stem",
+    "minecraft:small_dripleaf",
+    "minecraft:sugar_cane",
+    "wilderwild:tumbleweed",
+    "wilderwild:cattail",
+    "wilderwild:barnacles"
+  ]
+}

@@ -35,6 +35,8 @@ public final class WWAmbienceAndMiscConfigGui {
 
 	public static void setupEntries(ConfigCategory category, ConfigEntryBuilder builder) {
 		category.addEntry(booleanEntry(builder, "modify_advancements", WWAmbienceAndMiscConfig.MODIFY_ADVANCEMENTS));
+		category.addEntry(booleanEntry(builder, "underwater_muffling", WWAmbienceAndMiscConfig.UNDERWATER_MUFFLING));
+		category.addEntry(booleanEntry(builder, "bound_entity_sounds", WWAmbienceAndMiscConfig.BOUND_ENTITY_SOUNDS));
 
 		// WIND
 		createSubCategory(builder, category, text("wind"), tooltip("wind"),

@@ -1,0 +1,89 @@
+{
+    "pack": {
+        "description": "Wilder Wild",
+        "min_format": 104,
+        "max_format": 32767
+    },
+    "subpacks": {
+        "min_format": 1,
+        "max_format": 1,
+        "subpacks": [
+            {
+                "subpack": "snowlogging",
+                "condition": {
+                    "type": "setting",
+                    "target": "wilderwild:snowlogging.snowlogging"
+                }
+            },
+            {
+                "subpack": "extra_waterlogging",
+                "condition": {
+                    "type": "setting",
+                    "target": "wilderwild:waterlogging.extraWaterlogging"
+                }
+            },
+            {
+                "subpack": "waterlogged_freezing",
+                "condition": {
+                    "type": "setting",
+                    "target": "wilderwild:waterlogging.waterloggedFreezing"
+                }
+            },
+            {
+                "subpack": "mesoglea_logging",
+                "condition": {
+                    "type": "setting",
+                    "target": "wilderwild:waterlogging.mesogleaLogging"
+                }
+            },
+            {
+                "subpack": "sandstone_overlays",
+                "condition": {
+                    "type": "setting",
+                    "target": "wilderwild:blockOverlays.sandstone"
+                }
+            },
+            {
+                "subpack": "snow_overlays",
+                "condition": {
+                    "type": "setting",
+                    "target": "wilderwild:blockOverlays.snow"
+                }
+            },
+            {
+                "subpack": "underwater_muffling",
+                "condition": [
+                    {
+                        "type": "setting",
+                        "target": "wilderwild:sound.underwaterMuffling"
+                    },
+                    {
+                        "type": "setting",
+                        "target": "wilderwild:sound.boundEntitySounds"
+                    }
+                ]
+            },
+            {
+                "subpack": "underwater_muffling_listener",
+                "condition": [
+                    {
+                        "type": "setting",
+                        "target": "wilderwild:sound.underwaterMuffling"
+                    },
+                    {
+                        "type": "setting",
+                        "target": "wilderwild:sound.boundEntitySounds",
+                        "value": false
+                    }
+                ]
+            },
+            {
+                "subpack": "bound_entity_sounds",
+                "condition": {
+                    "type": "setting",
+                    "target": "wilderwild:sound.boundEntitySounds"
+                }
+            }
+        ]
+    }
+}

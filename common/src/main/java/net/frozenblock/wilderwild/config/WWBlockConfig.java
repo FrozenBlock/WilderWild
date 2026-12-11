@@ -18,15 +18,12 @@
 package net.frozenblock.wilderwild.config;
 
 import lombok.experimental.UtilityClass;
-import net.frozenblock.lib.FrozenLibEarlyConstants;
 import net.frozenblock.lib.config.v2.config.ConfigData;
 import net.frozenblock.lib.config.v2.config.ConfigSettings;
 import net.frozenblock.lib.config.v2.entry.ConfigEntry;
 import net.frozenblock.lib.config.v2.entry.EntryType;
-import net.frozenblock.lib.config.v2.entry.property.VisibilityPredicate;
 import net.frozenblock.lib.config.v2.registry.ID;
 import net.frozenblock.wilderwild.WWConstants;
-import net.frozenblock.wilderwild.block.snowlogging.SnowloggingUtil;
 
 @UtilityClass
 public final class WWBlockConfig {
@@ -84,32 +81,6 @@ public final class WWBlockConfig {
 	public static final ConfigEntry<Boolean> BRITTLE_ICE_SHATTERS_ON_FALL = CONFIG.entry("brittleIce/brittleIceShattersOnFall", EntryType.BOOL, true);
 	public static final ConfigEntry<Boolean> BRITTLE_ICE_SHATTERS_FROM_PROJECTILE = CONFIG.entry("brittleIce/brittleIceShattersFromProjectile", EntryType.BOOL, true);
 
-	// SNOWLOGGING
-	public static final ConfigEntry<Boolean> SNOWLOGGING = CONFIG.entryBuilder("snowlogging/snowlogging", EntryType.BOOL, true)
-		.visibilityPredicate(VisibilityPredicate.of(() -> !SnowloggingUtil.HAS_ANTIQUE_ATLAS))
-		.requireRestart()
-		.build();
-	public static final ConfigEntry<Boolean> SNOWLOG_BLOCKADES = CONFIG.entryBuilder("snowlogging/snowlogBlockades", EntryType.BOOL, false)
-		.visibilityPredicate(VisibilityPredicate.of(() -> !SnowloggingUtil.HAS_ANTIQUE_ATLAS))
-		.requireRestart()
-		.build();
-	public static final ConfigEntry<Boolean> NATURAL_SNOWLOGGING = CONFIG.entryBuilder("snowlogging/naturalSnowlogging", EntryType.BOOL, true)
-		.visibilityPredicate(VisibilityPredicate.of(() -> !SnowloggingUtil.HAS_ANTIQUE_ATLAS))
-		.requireRestart()
-		.build();
-
-	public static boolean canSnowlog() {
-		return SNOWLOGGING.get() && !SnowloggingUtil.HAS_ANTIQUE_ATLAS && !FrozenLibEarlyConstants.IS_DATAGEN;
-	}
-
-	public static boolean canSnowlogBlockades() {
-		return canSnowlog() && SNOWLOG_BLOCKADES.get();
-	}
-
-	public static boolean canSnowlogNaturally() {
-		return canSnowlog() && NATURAL_SNOWLOGGING.get();
-	}
-
 	// FIRE
 	public static final ConfigEntry<Boolean> FIRE_SOUL_FIRE_SOUNDS = CONFIG.unsyncableEntry("fire/soulFireSounds", EntryType.BOOL, true);
 	public static final ConfigEntry<Boolean> FIRE_EXTRA_MAGMA_PARTICLES = CONFIG.entry("fire/extraMagmaParticles", EntryType.BOOL, true);
@@ -143,4 +114,16 @@ public final class WWBlockConfig {
 	public static final ConfigEntry<Boolean> SANDSTONE_SOUNDS = CONFIG.entry("blockSounds/sandstoneSounds", EntryType.BOOL, true);
 	public static final ConfigEntry<Boolean> SUGAR_CANE_SOUNDS = CONFIG.entry("blockSounds/sugarCaneSounds", EntryType.BOOL, true);
 	public static final ConfigEntry<Boolean> WITHER_ROSE_SOUNDS = CONFIG.entry("blockSounds/witherRoseSounds", EntryType.BOOL, true);
+
+	// SNOWLOGGING
+	public static final ConfigEntry<Boolean> SNOWLOGGING = CONFIG.entry("snowlogging/snowlogging", EntryType.BOOL, true);
+
+	// WATERLOGGING
+	public static final ConfigEntry<Boolean> EXTRA_WATERLOGGING = CONFIG.entry("waterlogging/extraWaterlogging", EntryType.BOOL, true);
+	public static final ConfigEntry<Boolean> WATERLOGGED_FREEZING = CONFIG.entry("waterlogging/waterloggedFreezing", EntryType.BOOL, true);
+	public static final ConfigEntry<Boolean> MESOGLEA_LOGGING = CONFIG.entry("waterlogging/mesogleaLogging", EntryType.BOOL, true);
+
+	// BLOCK OVERLAYS
+	public static final ConfigEntry<Boolean> SANDSTONE_OVERLAYS = CONFIG.unsyncableEntry("blockOverlays/sandstone", EntryType.BOOL, true);
+	public static final ConfigEntry<Boolean> SNOW_OVERLAYS = CONFIG.unsyncableEntry("blockOverlays/snow", EntryType.BOOL, true);
 }

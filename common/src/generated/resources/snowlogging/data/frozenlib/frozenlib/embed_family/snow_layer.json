@@ -1,0 +1,36 @@
+{
+  "type": "block",
+  "embeds": {
+    "layer": {
+      "allow": [
+        "$vegetation",
+        "#minecraft:fences",
+        "#minecraft:fence_gates",
+        "#minecraft:walls",
+        "#minecraft:copper_chests",
+        "minecraft:bamboo",
+        "minecraft:bamboo_sapling",
+        "minecraft:chest",
+        "minecraft:cobweb",
+        "minecraft:ender_chest",
+        "minecraft:icicle",
+        "minecraft:shelf_mushroom",
+        "minecraft:sugar_cane",
+        "minecraft:trapped_chest",
+        "minecraft:vine",
+        "wilderwild:stone_chest"
+      ],
+      "deny": [
+        "#wilderwild:leaf_litters",
+        "minecraft:lily_pad",
+        "minecraft:sea_pickle",
+        "minecraft:seagrass",
+        "minecraft:tall_seagrass",
+        "wilderwild:algae",
+        "wilderwild:sea_anemone",
+        "wilderwild:sea_whip",
+        "wilderwild:tube_worms"
+      ]
+    }
+  }
+}

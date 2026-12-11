@@ -1,0 +1,9 @@
+{
+  "parent": "wilderwild:item/banded_wall_inventory",
+  "textures": {
+    "bottom": "minecraft:block/sandstone_bottom",
+    "low": "wilderwild:block/sandstone_wall_side_low",
+    "top": "minecraft:block/sandstone_top",
+    "wall": "minecraft:block/sandstone"
+  }
+}

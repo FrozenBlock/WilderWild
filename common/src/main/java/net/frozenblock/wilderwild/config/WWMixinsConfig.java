@@ -17,7 +17,6 @@
 
 package net.frozenblock.wilderwild.config;
 
-import blue.endless.jankson.Comment;
 import net.frozenblock.lib.config.v1.instance.BasicConfig;
 import net.frozenblock.lib.config.v1.instance.json.JsonBasicConfig;
 import net.frozenblock.lib.config.v1.instance.json.JsonType;
@@ -55,6 +54,7 @@ public final class WWMixinsConfig {
 	public boolean block_sculk_spread = true;
 	public boolean block_sound = true;
 	public boolean block_spawner = true;
+	public boolean block_sugar_cane = true;
 	public boolean block_termite = true;
 	// DATAFIX
 	public boolean datafix_boat = true;
@@ -85,17 +85,12 @@ public final class WWMixinsConfig {
 	public boolean projectile_arrow = true;
 	public boolean projectile_harpoon = true;
 	public boolean projectile_thrown = true;
-	// SNOWLOGGING
-	public boolean snowlogging = true;
 	// TRAILIER TALES
 	public boolean trailiertales = true;
 	// WIND
 	public boolean wind_entity = true;
 
 	// CLIENT
-	// SODIUM
-	@Comment("Only applies if Sodium is installed, otherwise ignores this option.")
-	public boolean client_sodium = true;
 	// BLOCK
 	public boolean client_block_block_break = true;
 	public boolean client_block_ice = true;
@@ -114,8 +109,6 @@ public final class WWMixinsConfig {
 	public boolean client_item_crossbow = true;
 	// PROJECTILE
 	public boolean client_projectile_harpoon = true;
-	// SNOWLOGGING
-	public boolean client_snowlogging = true;
 	// WIND
 	public boolean client_wind_cloud = true;
 	public boolean client_wind_particle = true;

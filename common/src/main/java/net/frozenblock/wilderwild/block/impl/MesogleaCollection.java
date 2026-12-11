@@ -49,11 +49,11 @@ public record MesogleaCollection<T>(T pearlescentBlue, T pearlescentPurple, T bl
 	public static final MesogleaCollection<Integer> FOG_COLORS = new MesogleaCollection<>(
 		Integer.parseInt("B9DAED", 16),
 		Integer.parseInt("C6B2F4", 16),
-		Integer.parseInt("ED87D1", 16),
-		Integer.parseInt("FFC958", 16),
 		Integer.parseInt("596BFF", 16),
-		Integer.parseInt("55EF1B", 16),
-		Integer.parseInt("FD3420", 16)
+		Integer.parseInt("ED87D1", 16),
+		Integer.parseInt("FD3420", 16),
+		Integer.parseInt("FFC958", 16),
+		Integer.parseInt("55EF1B", 16)
 	);
 	public static final MesogleaCollection<Boolean> IS_PEARLESCENT = new MesogleaCollection<>(
 		true,

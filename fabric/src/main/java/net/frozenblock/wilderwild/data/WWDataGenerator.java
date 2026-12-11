@@ -19,6 +19,7 @@ package net.frozenblock.wilderwild.data;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
+import net.frozenblock.lib.data.api.SubPackProvider;
 import net.frozenblock.lib.feature_flag.api.FeatureFlagApi;
 import net.frozenblock.lib.registry.FrozenLibRegistries;
 import net.frozenblock.wilderwild.WWConstants;
@@ -26,6 +27,12 @@ import net.frozenblock.wilderwild.block.leaves.FallingLeafDatas;
 import net.frozenblock.wilderwild.block.termite.TermiteBlockBehaviors;
 import net.frozenblock.wilderwild.data.advancement.WWAdvancementProvider;
 import net.frozenblock.wilderwild.data.block.WWClipGroups;
+import net.frozenblock.wilderwild.data.frozenlib.WWAudioFilterProviders;
+import net.frozenblock.wilderwild.data.frozenlib.WWBlockOutlineProvider;
+import net.frozenblock.wilderwild.data.frozenlib.WWBlockOverlayProviders;
+import net.frozenblock.wilderwild.data.frozenlib.WWBlockShapeProviders;
+import net.frozenblock.wilderwild.data.frozenlib.WWEmbedFamilyProviders;
+import net.frozenblock.wilderwild.data.frozenlib.WWSoundBindingProviders;
 import net.frozenblock.wilderwild.data.loot.WWBlockInteractionLootProvider;
 import net.frozenblock.wilderwild.data.loot.WWBlockLootProvider;
 import net.frozenblock.wilderwild.data.loot.WWEntityLootProvider;
@@ -42,6 +49,7 @@ import net.frozenblock.wilderwild.data.tag.WWBiomeTagsProvider;
 import net.frozenblock.wilderwild.data.tag.WWBlockSoundSetTagsProvider;
 import net.frozenblock.wilderwild.data.tag.WWBlockTagsProvider;
 import net.frozenblock.wilderwild.data.tag.WWDamageTypeTagsProvider;
+import net.frozenblock.wilderwild.data.tag.WWEmbeddingTagsProviders;
 import net.frozenblock.wilderwild.data.tag.WWEnchantmentTagsProvider;
 import net.frozenblock.wilderwild.data.tag.WWEntityTypeTagsProvider;
 import net.frozenblock.wilderwild.data.tag.WWFeatureTagsProvider;
@@ -49,6 +57,8 @@ import net.frozenblock.wilderwild.data.tag.WWFluidTagsProvider;
 import net.frozenblock.wilderwild.data.tag.WWGameEventTagsProvider;
 import net.frozenblock.wilderwild.data.tag.WWItemTagsProvider;
 import net.frozenblock.wilderwild.data.tag.WWPlacedFeatureTagsProvider;
+import net.frozenblock.wilderwild.data.tag.WWSoundBindingTagsProviders;
+import net.frozenblock.wilderwild.data.tag.WWSoundEventTagsProvider;
 import net.frozenblock.wilderwild.data.tag.WWStructureTagsProvider;
 import net.frozenblock.wilderwild.data.tag.WWTimelineTagsProvider;
 import net.frozenblock.wilderwild.data.tag.WWVillagerTradesTagsProvider;
@@ -127,12 +137,17 @@ public final class WWDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(WWBiomeTagsProvider::new);
 		pack.addProvider(WWBlockTagsProvider::new);
 		pack.addProvider(WWBlockSoundSetTagsProvider::new);
+		pack.addProvider((output, registries) -> SubPackProvider.of("snowlogging", output, registries, WWEmbeddingTagsProviders.Snowlogging::new));
+		pack.addProvider((output, registries) -> SubPackProvider.of("extra_waterlogging", output, registries, WWEmbeddingTagsProviders.ExtraWaterlogging::new));
+		pack.addProvider((output, registries) -> SubPackProvider.of("mesoglea_logging", output, registries, WWEmbeddingTagsProviders.MesogleaLogging::new));
+		pack.addProvider((output, registries) -> SubPackProvider.of("bound_entity_sounds", output, registries, WWSoundBindingTagsProviders.BoundEntitySounds::new));
 		pack.addProvider(WWFluidTagsProvider::new);
 		pack.addProvider(WWDamageTypeTagsProvider::new);
 		pack.addProvider(WWItemTagsProvider::new);
 		pack.addProvider(WWEnchantmentTagsProvider::new);
 		pack.addProvider(WWEntityTypeTagsProvider::new);
 		pack.addProvider(WWGameEventTagsProvider::new);
+		pack.addProvider(WWSoundEventTagsProvider::new);
 		pack.addProvider(WWVillagerTradesTagsProvider::new);
 		pack.addProvider(WWFeatureTagsProvider::new);
 		pack.addProvider(WWPlacedFeatureTagsProvider::new);
@@ -146,6 +161,18 @@ public final class WWDataGenerator implements DataGeneratorEntrypoint {
 		pack.addProvider(WWBrewingRecipeProvider::new);
 		pack.addProvider(WWAdvancementProvider::new);
 		pack.addProvider(WWContextIntProviderProvider::new);
+
+		// FROZENLIB FORMATS
+		pack.addProvider((output, registries) -> SubPackProvider.of("mesoglea_logging", output, registries, WWEmbedFamilyProviders.MesogleaLogging::new));
+		pack.addProvider((output, registries) -> SubPackProvider.of("mesoglea_logging", output, registries, WWBlockShapeProviders.MesogleaLogging::new));
+		pack.addProvider((output, registries) -> SubPackProvider.of("snowlogging", output, registries, WWEmbedFamilyProviders.Snowlogging::new));
+		pack.addProvider((output, registries) -> SubPackProvider.of("waterlogged_freezing", output, registries, WWEmbedFamilyProviders.WaterloggedFreezing::new));
+		pack.addProvider((output, registries) -> SubPackProvider.of("sandstone_overlays", output, registries, WWBlockOverlayProviders.SandstoneOverlays::new));
+		pack.addProvider((output, registries) -> SubPackProvider.of("snow_overlays", output, registries, WWBlockOverlayProviders.SnowOverlays::new));
+		pack.addProvider((output, registries) -> SubPackProvider.of("underwater_muffling", output, registries, WWAudioFilterProviders.UnderwaterMuffling::new));
+		pack.addProvider((output, registries) -> SubPackProvider.of("underwater_muffling_listener", output, registries, WWAudioFilterProviders.UnderwaterMufflingListener::new));
+		pack.addProvider((output, registries) -> SubPackProvider.of("bound_entity_sounds", output, registries, WWSoundBindingProviders.BoundEntitySounds::new));
+		pack.addProvider(WWBlockOutlineProvider::new);
 
 		// WILDER AQUATIC
 		final FabricDataGenerator.Pack wilderAquaticPack = dataGenerator.createBuiltinPack(

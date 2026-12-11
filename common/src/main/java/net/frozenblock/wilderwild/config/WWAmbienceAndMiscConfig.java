@@ -31,6 +31,8 @@ public final class WWAmbienceAndMiscConfig {
 	public static final ConfigData<?> CONFIG = ConfigData.createAndRegister(ID.of(WWConstants.id("misc")), ConfigSettings.JSON5);
 
 	public static final ConfigEntry<Boolean> MODIFY_ADVANCEMENTS = CONFIG.entryBuilder("modifyAdvancements", EntryType.BOOL, true).requireRestart().build();
+	public static final ConfigEntry<Boolean> UNDERWATER_MUFFLING = CONFIG.unsyncableEntry("sound/underwaterMuffling", EntryType.BOOL, true);
+	public static final ConfigEntry<Boolean> BOUND_ENTITY_SOUNDS = CONFIG.unsyncableEntry("sound/boundEntitySounds", EntryType.BOOL, true);
 
 	// BIOME AMBIENCE
 	public static final ConfigEntry<Boolean> DEEP_DARK_AMBIENCE = CONFIG.unsyncableEntryBuilder("biomeAmbience/deepDarkAmbience", EntryType.BOOL, true).requireRestart().build();

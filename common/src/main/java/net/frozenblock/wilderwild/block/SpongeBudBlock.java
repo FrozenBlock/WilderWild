@@ -17,7 +17,6 @@
 
 package net.frozenblock.wilderwild.block;
 
-import net.frozenblock.wilderwild.block.snowlogging.SnowloggingUtil;
 import net.frozenblock.wilderwild.registry.WWLootTables;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -197,11 +196,6 @@ public class SpongeBudBlock extends FaceAttachedHorizontalDirectionalBlock imple
 	protected Optional<ResourceKey<BlockSoundSet>> getSounds(BlockState state) {
 		if (state.getValue(WATERLOGGED)) return Optional.of(BlockSoundSets.WET_SPONGE);
 		return super.getSounds(state);
-	}
-
-	@Override
-	protected boolean isRandomlyTicking(BlockState state) {
-		return super.isRandomlyTicking(state) || SnowloggingUtil.isSnowlogged(state);
 	}
 
 	@Override

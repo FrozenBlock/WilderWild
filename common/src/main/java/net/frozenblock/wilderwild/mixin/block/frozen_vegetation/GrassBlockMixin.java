@@ -18,11 +18,8 @@
 package net.frozenblock.wilderwild.mixin.block.frozen_vegetation;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
-import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
-import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Share;
 import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
-import net.frozenblock.wilderwild.config.WWBlockConfig;
 import net.frozenblock.wilderwild.data.worldgen.placement.WWVegetationPlacements;
 import net.frozenblock.wilderwild.registry.WWBlocks;
 import net.minecraft.core.BlockPos;
@@ -30,10 +27,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.GrassBlock;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
@@ -81,20 +76,5 @@ public class GrassBlockMixin {
 		@Share("wilderWild$isSnowy") LocalBooleanRef isSnowy
 	) {
 		return isSnowy.get() ? WWVegetationPlacements.PATCH_FROZEN_GRASS_BONEMEAL.getKey() : original;
-	}
-
-	@WrapOperation(
-		method = "placeBonemealEffect",
-		at = @At(
-			value = "INVOKE",
-			target = "Lnet/minecraft/world/level/block/state/BlockState;isAir()Z"
-		)
-	)
-	private static boolean wilderWild$allowSnowlogging(
-		BlockState instance, Operation<Boolean> original,
-		@Share("wilderWild$isSnowy") LocalBooleanRef isSnowy
-	) {
-		final boolean originalValue = original.call(instance);
-		return isSnowy.get() ? originalValue || (WWBlockConfig.canSnowlog() && instance.is(Blocks.SNOW)) : originalValue;
 	}
 }
