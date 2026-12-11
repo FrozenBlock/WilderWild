@@ -2,7 +2,7 @@
     "pack": {
         "description": "Wilder Wild",
         "min_format": 104,
-        "max_format": 129
+        "max_format": 32767
     },
     "subpacks": {
         "min_format": 1,
