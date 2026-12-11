@@ -108,6 +108,7 @@
   "client": [
     "client.block.block_break.ClientLevelMixin",
     "client.block.ice.LevelEventHandlerMixin",
+    "client.block.mesoglea.FluidRendererImplMixin",
     "client.block.mesoglea.FluidRendererMixin",
     "client.block.mesoglea.FluidStateMixin",
     "client.block.sculk_shrieker.LevelEventHandlerMixin",

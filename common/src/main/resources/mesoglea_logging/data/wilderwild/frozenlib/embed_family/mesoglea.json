@@ -3,9 +3,9 @@
   "embeds": {
     "inside": [
       "$waterloggable",
-      "#frozenlib:embeds_water",
-      "#frozenlib:divides_fluids",
-      "#frozenlib:water_flows_through"
+      "#frozenlib:embed/embeds_water",
+      "#frozenlib:embed/divides_fluids",
+      "#frozenlib:embed/water_flows_through"
     ]
   }
 }

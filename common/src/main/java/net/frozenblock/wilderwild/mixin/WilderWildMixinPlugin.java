@@ -45,6 +45,7 @@ public final class WilderWildMixinPlugin implements IMixinConfigPlugin {
 	@Override
 	public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
 		if (mixinClassName.contains(".datagen.")) return FrozenLibEarlyConstants.IS_DATAGEN;
+		if (targetClassName.startsWith("net.caffeinemc.mods.sodium.") && !FrozenLibEarlyConstants.HAS_SODIUM) return false;
 
 		// COMMON
 		// BLOCK
